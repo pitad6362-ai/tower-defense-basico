@@ -4,7 +4,7 @@ Juego web en HTML, CSS y JavaScript. Se ejecuta directamente en el navegador, si
 
 ## Jugar
 
-Abre `index.html` en un navegador compatible.
+Abre https://pitad6362-ai.github.io/tower-defense-basico/
 
 ## Archivos
 
