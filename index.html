@@ -3004,6 +3004,27 @@
   </div>
 </div>
 
+
+<div class="modal-overlay hidden" id="battles-modal">
+ <div class="battles-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;color:#ffd13b">⚔️ BATTLES — ASSAULT LAN</h2><button class="battles-action" id="battles-close">✕</button></div>
+  <p style="margin:8px 0;color:#f5cba7">Partida 1 contra 1 en la misma red Wi-Fi. El servidor Node.js coordina la sala y la economía Assault.</p>
+  <div class="battles-row"><input id="battles-url" value="ws://127.0.0.1:8080" aria-label="Dirección WebSocket" placeholder="ws://IP-DEL-ORDENADOR:8080"><input id="battles-name" maxlength="18" value="Jugador" aria-label="Nombre"></div>
+  <div class="battles-row"><button class="battles-action" id="battles-create">Crear partida LAN</button><input id="battles-code" maxlength="4" placeholder="CÓDIGO" aria-label="Código de sala" style="max-width:110px;text-transform:uppercase"><button class="battles-action" id="battles-join">Unirse</button></div>
+  <div id="battles-lobby" style="display:none">
+   <div id="battles-room-info" style="color:#ffd13b;font-weight:900"></div>
+   <p style="margin:8px 0 4px">Selecciona exactamente 4 torres (sin héroes):</p>
+   <div class="battles-grid" id="battles-tower-grid"></div>
+   <div class="battles-row"><button class="battles-action" id="battles-ready">Estoy listo</button><button class="battles-action" id="battles-unready">Cancelar listo</button></div>
+   <div id="battles-players" style="font-size:12px;color:#f5cba7"></div>
+  </div>
+  <div id="battles-status" role="status" aria-live="polite">Introduce la dirección del servidor y crea o únete a una sala.</div>
+ </div>
+</div>
+<div id="battles-hud-bar"><span id="battles-hud-room">BATTLES</span><span id="battles-hud-economy"></span><span id="battles-hud-rival"></span><button class="battles-action" id="battles-speed">⚡ Votar 2x</button></div>
+<div id="battles-send-panel"></div>
+
+
 <script>
 /* ============================================================================
    1. IDIOMAS (ESPAÑOL / INGLÉS)
@@ -13392,25 +13413,6 @@ function renderBtd6MapSelector(animate = false) {
 })();
 
 </script>
-
-<div class="modal-overlay hidden" id="battles-modal">
- <div class="battles-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;color:#ffd13b">⚔️ BATTLES — ASSAULT LAN</h2><button class="battles-action" id="battles-close">✕</button></div>
-  <p style="margin:8px 0;color:#f5cba7">Partida 1 contra 1 en la misma red Wi-Fi. El servidor Node.js coordina la sala y la economía Assault.</p>
-  <div class="battles-row"><input id="battles-url" value="ws://127.0.0.1:8080" aria-label="Dirección WebSocket" placeholder="ws://IP-DEL-ORDENADOR:8080"><input id="battles-name" maxlength="18" value="Jugador" aria-label="Nombre"></div>
-  <div class="battles-row"><button class="battles-action" id="battles-create">Crear partida LAN</button><input id="battles-code" maxlength="4" placeholder="CÓDIGO" aria-label="Código de sala" style="max-width:110px;text-transform:uppercase"><button class="battles-action" id="battles-join">Unirse</button></div>
-  <div id="battles-lobby" style="display:none">
-   <div id="battles-room-info" style="color:#ffd13b;font-weight:900"></div>
-   <p style="margin:8px 0 4px">Selecciona exactamente 4 torres (sin héroes):</p>
-   <div class="battles-grid" id="battles-tower-grid"></div>
-   <div class="battles-row"><button class="battles-action" id="battles-ready">Estoy listo</button><button class="battles-action" id="battles-unready">Cancelar listo</button></div>
-   <div id="battles-players" style="font-size:12px;color:#f5cba7"></div>
-  </div>
-  <div id="battles-status" role="status" aria-live="polite">Introduce la dirección del servidor y crea o únete a una sala.</div>
- </div>
-</div>
-<div id="battles-hud-bar"><span id="battles-hud-room">BATTLES</span><span id="battles-hud-economy"></span><span id="battles-hud-rival"></span><button class="battles-action" id="battles-speed">⚡ Votar 2x</button></div>
-<div id="battles-send-panel"></div>
 
 </body>
 </html>
