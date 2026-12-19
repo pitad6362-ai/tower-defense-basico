@@ -1530,6 +1530,715 @@
     #toast-container { right: 12px; }
     #sandbox-panel { width: 205px; font-size: 10px; }
   }
+
+/* =========================================================
+   REDISEÑO MENÚ PRINCIPAL — ISLA TROPICAL ESTILO BLOONS TD 5
+   ========================================================= */
+#home-modal {
+  padding: 0;
+  background: radial-gradient(circle at 50% 42%, #38c6f4 0%, #0288d1 52%, #014b7a 100%);
+  overflow: hidden;
+}
+
+.btd5-island-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Océano multicapa con olas y destellos */
+.btd5-ocean {
+  position: absolute;
+  inset: -30px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,0.16) 0%, transparent 16%),
+    radial-gradient(circle at 82% 76%, rgba(255,255,255,0.14) 0%, transparent 20%),
+    radial-gradient(circle at 52% 14%, rgba(129,212,250,0.22) 0%, transparent 24%),
+    repeating-linear-gradient(
+      -10deg,
+      rgba(255,255,255,0.06) 0px,
+      rgba(255,255,255,0.06) 5px,
+      transparent 5px,
+      transparent 34px
+    );
+  animation: btd5OceanDrift 16s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes btd5OceanDrift {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(20px, -12px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Barra superior integrada con paneles compactos */
+.btd5-hud-top {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.btd5-hud-top > * { pointer-events: auto; }
+
+.btd5-title-pill {
+  background: linear-gradient(180deg, #6e3a16 0%, #361907 100%);
+  border: 2.5px solid #ffd13b;
+  border-bottom: 4px solid #1e0c03;
+  border-radius: 14px;
+  padding: 5px 13px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+}
+.btd5-title-pill .home-title-main {
+  font-size: clamp(13px, 1.8vw, 18px);
+  line-height: 1.05;
+}
+
+.btd5-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.btd5-stats-bar .home-stat-chip {
+  min-width: 66px;
+  padding: 3px 9px;
+  background: linear-gradient(180deg, rgba(66,34,12,0.92) 0%, rgba(28,13,4,0.94) 100%);
+  border: 2px solid #f1c40f;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.btd5-stats-bar .home-stat-chip b { font-size: 12.5px; color: #ffe066; }
+.btd5-stats-bar .home-stat-chip span { font-size: 8.5px; }
+
+.btd5-loadout-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(180deg, rgba(66,34,12,0.92) 0%, rgba(28,13,4,0.94) 100%);
+  border: 2px solid #c98643;
+  border-radius: 12px;
+  padding: 3px 7px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+}
+.btd5-loadout-pill canvas {
+  width: 52px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid #ffd13b;
+}
+.btd5-loadout-text {
+  text-align: left;
+  max-width: 145px;
+}
+.btd5-loadout-text .hl-map {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btd5-loadout-text .hl-meta {
+  font-size: 8.8px;
+  color: #f5cba7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Escenario principal de la isla */
+.btd5-island-stage {
+  position: relative;
+  width: min(1220px, 98vw);
+  height: min(690px, 86vh);
+  margin-top: 38px;
+  z-index: 10;
+}
+
+.btd5-island-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 20px 28px rgba(0, 32, 60, 0.55));
+  pointer-events: none;
+}
+
+/* Animaciones ambientales */
+.btd5-palm-sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: btd5Sway 4.6s ease-in-out infinite;
+}
+.btd5-palm-sway.alt { animation-duration: 5.4s; animation-delay: -1.8s; }
+@keyframes btd5Sway {
+  0%, 100% { transform: rotate(-2.4deg); }
+  50%      { transform: rotate(2.6deg); }
+}
+
+.btd5-wave-foam {
+  animation: btd5FoamPulse 4.2s ease-in-out infinite;
+}
+@keyframes btd5FoamPulse {
+  0%, 100% { opacity: 0.28; transform: scale(1); transform-origin: 550px 330px; }
+  50%      { opacity: 0.45; transform: scale(1.015); transform-origin: 550px 330px; }
+}
+
+.btd5-boat-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btd5BoatBob 3.6s ease-in-out infinite;
+}
+@keyframes btd5BoatBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-4px) rotate(2deg); }
+}
+
+.btd5-smoke-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: btd5SmokeRise 3.2s ease-out infinite;
+}
+.btd5-smoke-puff.s2 { animation-delay: -1.6s; }
+@keyframes btd5SmokeRise {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0.75; }
+  100% { transform: translateY(-22px) scale(1.5); opacity: 0; }
+}
+
+.btd5-flag-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: btd5FlagWave 1.6s ease-in-out infinite;
+}
+@keyframes btd5FlagWave {
+  0%, 100% { transform: skewY(-4deg) scaleX(1); }
+  50%      { transform: skewY(5deg) scaleX(0.92); }
+}
+
+/* Edificios interactivos sobre la isla */
+.btd5-bldg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  z-index: 18;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+  touch-action: manipulation;
+}
+.btd5-bldg:hover {
+  transform: translate(-50%, -57%) scale(1.09);
+  filter: brightness(1.08) drop-shadow(0 14px 16px rgba(0,0,0,0.48));
+  z-index: 30;
+}
+.btd5-bldg:active {
+  transform: translate(-50%, -48%) scale(0.96);
+}
+.btd5-bldg svg {
+  width: 112px;
+  height: 92px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 6px rgba(15, 25, 10, 0.42));
+}
+.btd5-bldg-label {
+  background: linear-gradient(180deg, #6b3814 0%, #2f1606 100%);
+  color: #fff7eb;
+  border: 2px solid #ffd13b;
+  border-radius: 10px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.55);
+  margin-top: -6px;
+}
+.btd5-bldg-sub {
+  font-size: 8.6px;
+  font-weight: 800;
+  color: #fff3b0;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+}
+
+/* Zona Central: Monumento del Mono Dorado + Botón JUGAR integrado */
+.btd5-center-play {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.btd5-monument-svg {
+  width: 190px;
+  height: 170px;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,0.5));
+  pointer-events: none;
+}
+.btd5-play-banner {
+  position: relative;
+  overflow: hidden;
+  margin-top: -22px;
+  min-width: 224px;
+  padding: 11px 28px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #fff;
+  text-shadow: 0 2px 0 #145a32, 0 4px 10px rgba(0,0,0,0.45);
+  background: linear-gradient(180deg, #5ef594 0%, #2ecc71 42%, #198c47 100%);
+  border: 3px solid #d4ffe2;
+  border-bottom: 6px solid #0e592c;
+  border-radius: 22px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.5), 0 0 22px rgba(78,240,136,0.55);
+  transition: transform 0.12s, filter 0.12s;
+}
+.btd5-play-banner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 38%; height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+  animation: sheenSweep 3.2s ease-in-out infinite;
+}
+.btd5-play-banner:hover { filter: brightness(1.08); transform: translateY(-2px) scale(1.03); }
+.btd5-play-banner:active { transform: translateY(3px); border-bottom-width: 3px; }
+
+/* Distribución equilibrada por zonas en la isla */
+.bldg-shop       { left: 19%; top: 37%; } /* Zona Comercial */
+.bldg-editor     { left: 32%; top: 20%; } /* Zona Construcción */
+.bldg-lang       { left: 50%; top: 14%; } /* Comunicaciones */
+.bldg-challenges { left: 68%; top: 20%; } /* Zona Actividades */
+.bldg-sandbox    { left: 82%; top: 36%; } /* Zona Laboratorio */
+.bldg-ach        { left: 19%; top: 64%; } /* Salón Trofeos */
+.bldg-stats      { left: 34%; top: 77%; } /* Registros */
+.bldg-guide      { left: 66%; top: 77%; } /* Biblioteca */
+.bldg-options    { left: 81%; top: 64%; } /* Control */
+
+/* Adaptación limpia para móviles */
+@media (max-width: 820px) {
+  .btd5-hud-top { top: 5px; left: 6px; right: 6px; justify-content: center; }
+  .btd5-title-pill { padding: 4px 10px; }
+  .btd5-stats-bar .home-stat-chip { min-width: 54px; padding: 2px 6px; }
+  .btd5-stats-bar .home-stat-chip b { font-size: 11px; }
+  .btd5-loadout-pill { display: none; }
+  .btd5-island-stage {
+    width: 100vw;
+    height: calc(100vh - 88px);
+    margin-top: 82px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-content: start;
+    gap: 10px 6px;
+    padding: 12px 10px 26px;
+  }
+  .btd5-island-svg { display: none; }
+  .btd5-center-play {
+    position: relative;
+    left: auto; top: auto; transform: none;
+    grid-column: 1 / -1;
+    order: -1;
+    margin-bottom: 6px;
+  }
+  .btd5-monument-svg { width: 132px; height: 116px; }
+  .btd5-play-banner { font-size: 16px; min-width: 190px; padding: 9px 20px; }
+  .btd5-bldg {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    background: rgba(44, 22, 7, 0.52);
+    border: 2px solid #9e5c2a;
+    border-radius: 14px;
+    padding: 6px 4px;
+  }
+  .btd5-bldg svg { width: 74px; height: 62px; }
+  .btd5-bldg-label { font-size: 9.8px; padding: 2px 6px; margin-top: 0; }
+}
+/* =========================================================
+   REDISEÑO SELECCIÓN DE MAPAS — ESTILO BLOONS TD 6 MÓVIL
+   ========================================================= */
+#setup-modal {
+  padding: 12px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(41, 182, 246, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(38, 166, 154, 0.5) 0%, transparent 45%),
+    linear-gradient(160deg, #0277bd 0%, #01579b 50%, #004d40 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btd6-setup-card {
+  max-width: 1060px;
+  width: 100%;
+  max-height: 94vh;
+  padding: 14px 16px 16px;
+  border-radius: 24px;
+  border: 4px solid #ffd13b;
+  background: linear-gradient(180deg, rgba(79, 42, 16, 0.94) 0%, rgba(40, 20, 7, 0.96) 100%);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(255, 245, 190, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.btd6-map-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(0, 0, 0, 0.32);
+  border: 2px solid #8a4e23;
+  border-radius: 16px;
+  padding: 8px 10px;
+}
+
+.btd6-top-left,
+.btd6-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btd6-pill-btn {
+  background: linear-gradient(180deg, #6d3b18 0%, #44220b 100%);
+  border: 2px solid #a0612d;
+  border-bottom: 4px solid #261205;
+  color: #fff7eb;
+  border-radius: 12px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  touch-action: manipulation;
+}
+.btd6-pill-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.btd6-pill-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+.btd6-pill-btn.active { background: linear-gradient(180deg, #1abc9c 0%, #0e6251 100%); border-color: #a3e4d7; }
+.btd6-pill-btn.editor-btn { background: linear-gradient(180deg, #f39c12 0%, #b9770e 100%); color: #241305; border-color: #ffeaa7; }
+
+.btd6-map-count {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid #ffd13b;
+  color: #ffd13b;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.btd6-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.btd6-search-wrap .search-ico {
+  position: absolute;
+  left: 9px;
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+#map-search-input {
+  width: 175px;
+  background: #1b0e05;
+  border: 2px solid #8a4e23;
+  border-radius: 20px;
+  color: #fff;
+  padding: 6px 10px 6px 30px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+  transition: border-color 0.15s, width 0.15s;
+}
+#map-search-input:focus {
+  border-color: #ffd13b;
+  width: 205px;
+}
+
+.btd6-carousel-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btd6-nav-arrow {
+  width: 44px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  border: 2.5px solid #ffe082;
+  border-bottom: 5px solid #8a5607;
+  background: linear-gradient(180deg, #ffca28 0%, #e67e22 100%);
+  color: #2c1607;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  touch-action: manipulation;
+}
+.btd6-nav-arrow:hover:not(:disabled) { transform: scale(1.06); }
+.btd6-nav-arrow:active:not(:disabled) { transform: scale(0.95); }
+.btd6-nav-arrow:disabled { opacity: 0.3; cursor: not-allowed; filter: grayscale(0.7); }
+
+.btd6-map-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  min-width: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.btd6-map-grid.page-anim {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.btd6-map-card {
+  position: relative;
+  background: linear-gradient(180deg, #5d3316 0%, #331908 100%);
+  border: 3px solid #a0612d;
+  border-bottom: 6px solid #1e0e04;
+  border-radius: 18px;
+  padding: 7px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s, box-shadow 0.16s;
+  touch-action: manipulation;
+}
+.btd6-map-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #ffd13b;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+.btd6-map-card:active {
+  transform: scale(0.96);
+}
+.btd6-map-card.active {
+  border-color: #2ecc71;
+  background: linear-gradient(180deg, #1f5c31 0%, #11351c 100%);
+  box-shadow: 0 0 0 2px #a9dfbf, 0 12px 26px rgba(46, 204, 113, 0.45);
+  animation: btd6CardPop 0.24s ease;
+}
+.btd6-map-card.custom-map {
+  border-color: #1abc9c;
+}
+@keyframes btd6CardPop {
+  0%   { transform: scale(0.95); }
+  60%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.btd6-card-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #fff7eb;
+  text-align: center;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btd6-card-preview {
+  position: relative;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: #140a03;
+}
+.btd6-card-preview canvas {
+  width: 100%;
+  aspect-ratio: 900 / 620;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.btd6-map-card:hover .btd6-card-preview canvas {
+  transform: scale(1.045);
+}
+
+.btd6-medals-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 20px;
+  font-size: 13px;
+}
+.btd6-medal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid #ffd13b;
+  animation: btd6MedalPop 0.35s ease;
+}
+.btd6-medal-badge.empty {
+  opacity: 0.28;
+  border-color: #78421b;
+  animation: none;
+}
+@keyframes btd6MedalPop {
+  0%   { transform: scale(0.6); }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.btd6-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btd6-progress-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 6px;
+  background: #170b04;
+  border: 1px solid #78421b;
+  overflow: hidden;
+}
+.btd6-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2ecc71 0%, #ffd13b 100%);
+  transition: width 0.3s ease;
+}
+.btd6-progress-txt {
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffeaa7;
+  min-width: 28px;
+  text-align: right;
+}
+
+.btd6-map-card.locked {
+  filter: grayscale(0.65) brightness(0.75);
+  cursor: not-allowed;
+}
+.btd6-lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 8, 3, 0.62);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px;
+  text-align: center;
+  color: #ffeaa7;
+  font-size: 10.5px;
+  font-weight: 800;
+  z-index: 3;
+}
+.btd6-lock-overlay .lock-ico { font-size: 24px; }
+
+.btd6-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffeaa7;
+}
+.btd6-page-dots {
+  display: flex;
+  gap: 6px;
+}
+.btd6-page-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1.5px solid #ffd13b;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.12s;
+}
+.btd6-page-dot.active {
+  background: #ffd13b;
+  transform: scale(1.25);
+}
+
+.btd6-config-drawer {
+  background: rgba(0, 0, 0, 0.34);
+  border: 2px solid #8a4e23;
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+.btd6-config-drawer.hidden { display: none; }
+
+@media (max-width: 820px) {
+  .btd6-map-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .btd6-nav-arrow { width: 34px; height: 60px; font-size: 18px; }
+  #map-search-input { width: 135px; }
+  #map-search-input:focus { width: 155px; }
+}
+@media (max-width: 480px) {
+  .btd6-map-grid { grid-template-columns: 1fr; }
+}
+
+
+/* BATTLES - ASSAULT LAN */
+.bldg-battles { left: 50%; top: 82%; }
+.bldg-battles:hover { filter: brightness(1.1) drop-shadow(0 14px 18px rgba(231,76,60,.45)); }
+#battles-modal { z-index: 10050; }
+.battles-card { width:min(720px,94vw); max-height:90vh; overflow:auto; background:linear-gradient(160deg,#38200f,#160d08); color:#fff; border:2px solid #e74c3c; border-radius:16px; padding:18px; box-shadow:0 18px 60px #000b; }
+.battles-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; margin:12px 0; }
+.battles-tower { background:#2b1608; border:1px solid #8a4e23; border-radius:9px; color:#fff; padding:9px 5px; cursor:pointer; font-weight:800; }
+.battles-tower.selected { border:2px solid #2ecc71; background:#1e4228; }
+.battles-tower:disabled { opacity:.45; }
+.battles-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0; }
+.battles-card input { min-width:0; flex:1; padding:9px; border-radius:8px; border:1px solid #98643b; background:#120b06; color:white; }
+.battles-action { border:1px solid #f1c40f; border-radius:8px; background:#7f2b22; color:white; font-weight:900; padding:9px 13px; cursor:pointer; }
+.battles-action:disabled { opacity:.4; cursor:not-allowed; }
+#battles-status { padding:9px; border-radius:8px; background:#140d08; color:#f8d88a; min-height:38px; }
+#battles-hud-bar { display:none; background:rgba(20,10,4,.94); border-bottom:2px solid #e74c3c; padding:6px 10px; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:12px; font-weight:800; color:#fff; }
+#battles-send-panel { display:none; background:#261206; border-top:2px solid #e74c3c; padding:6px 8px; gap:5px; overflow-x:auto; align-items:center; }
+.send-bloon-btn { background:linear-gradient(180deg,#5e3012,#381b09); border:1.5px solid #e74c3c; color:#fff; border-radius:9px; padding:6px 8px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; }
+@media(max-width:820px){.bldg-battles{left:50%;top:91%;}.battles-card{padding:12px;}}
+
 </style>
 </head>
 <body>
@@ -1621,6 +2330,9 @@
             <label style="display:flex;align-items:center;gap:4px;font-size:10px;cursor:pointer;">
               <input type="checkbox" id="sb-fortified"> 🛡️ Fortificado
             </label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:10px;cursor:pointer;">
+              <input type="checkbox" id="sb-regrow"> 💗 Regrow
+            </label>
           </div>
           <div class="sb-row">
             <span style="font-size:10px;">Cant:</span>
@@ -1674,89 +2386,411 @@
 </div>
 
 <!-- Pantalla de Inicio Principal -->
+<!-- Pantalla de Inicio Principal — Isla Tropical estilo Bloons TD 5 -->
 <div class="modal-overlay" id="home-modal">
-  <div class="menu-bloons-bg" aria-hidden="true">
-    <span class="bg-bloon b1"></span><span class="bg-bloon b2"></span><span class="bg-bloon b3"></span>
-    <span class="bg-bloon b4"></span><span class="bg-bloon b5"></span><span class="bg-bloon b6"></span>
-  </div>
-  <div class="modal-card home-card">
-    <div class="home-logo-badge">✨ v5 · MONKEY LANE + SUBMARINO + MORTERO BTD6</div>
-    <div class="home-title-main" id="home-title">🐒 BLOONS TD: DEFENSA DE LOS MONOS</div>
-    <p id="home-subtitle" style="color:#f5cba7; font-size:12px; margin:6px 0 0;">19 torres con 3 ramas, 4 héroes, 4 jefes finales, editor de mapas, sandbox, desafíos, logros y escalado MOAB.</p>
-
-    <div class="home-stats-strip">
-      <div class="home-stat-chip"><b id="home-shop-pts">500</b><span id="lbl-shop-tokens">🪙 Puntos</span></div>
-      <div class="home-stat-chip"><b id="home-ach-count">0/17</b><span>🏆 Logros</span></div>
-      <div class="home-stat-chip"><b id="home-medals-count">0</b><span>🏅 Medallas</span></div>
-      <div class="home-stat-chip"><b id="home-boss-count">0/4</b><span>👑 Jefes</span></div>
-      <div class="home-stat-chip"><b id="home-best-wave">0</b><span>🌊 Récord</span></div>
+  <div class="btd5-island-screen">
+    <div class="btd5-ocean" aria-hidden="true"></div>
+    <div class="menu-bloons-bg" aria-hidden="true">
+      <span class="bg-bloon b1"></span><span class="bg-bloon b2"></span><span class="bg-bloon b3"></span>
+      <span class="bg-bloon b4"></span><span class="bg-bloon b5"></span><span class="bg-bloon b6"></span>
     </div>
+    <p id="home-subtitle" hidden></p>
 
-    <div class="home-loadout-card">
-      <canvas id="home-loadout-thumb" width="164" height="112"></canvas>
-      <div class="home-loadout-info">
-        <div class="hl-map" id="home-loadout-map">🌿 Pradera Clásica</div>
-        <div class="hl-meta" id="home-loadout-meta">🏹 Quincy • 🥈 Normal • 13 mapas</div>
+    <!-- Información compacta del jugador en la parte superior -->
+    <div class="btd5-hud-top">
+      <div class="btd5-title-pill">
+        <div class="home-title-main" id="home-title">🐒 BLOONS TD: DEFENSA DE LOS MONOS</div>
       </div>
-      <button class="top-btn load-cta" id="btn-home-load" style="padding:7px 9px; font-size:10.5px;">📂 Cargar</button>
+      <div class="btd5-stats-bar">
+        <div class="home-stat-chip"><b id="home-shop-pts">500</b><span id="lbl-shop-tokens">🪙 Puntos</span></div>
+        <div class="home-stat-chip"><b id="home-ach-count">0/17</b><span>🏆 Logros</span></div>
+        <div class="home-stat-chip"><b id="home-medals-count">0</b><span>🏅 Medallas</span></div>
+        <div class="home-stat-chip"><b id="home-boss-count">0/4</b><span>👑 Jefes</span></div>
+        <div class="home-stat-chip"><b id="home-best-wave">0</b><span>🌊 Récord</span></div>
+      </div>
+      <div class="btd5-loadout-pill">
+        <canvas id="home-loadout-thumb" width="164" height="112"></canvas>
+        <div class="btd5-loadout-text">
+          <div class="hl-map" id="home-loadout-map">🌿 Pradera Clásica</div>
+          <div class="hl-meta" id="home-loadout-meta">🏹 Quincy • 🥈 Normal</div>
+        </div>
+        <button class="top-btn load-cta" id="btn-home-load" style="padding:6px 8px; font-size:10.5px;">📂 Cargar</button>
+      </div>
     </div>
 
-    <button class="menu-cta-play" id="btn-open-map-select">▶ <span id="lbl-play">Jugar Partida</span></button>
+    <!-- Escenario de la Isla Tropical -->
+    <div class="btd5-island-stage">
+      <svg class="btd5-island-svg" viewBox="0 0 1100 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="btd5GrassMain" cx="50%" cy="44%" r="55%">
+            <stop offset="0%" stop-color="#8ae858"/>
+            <stop offset="55%" stop-color="#56c238"/>
+            <stop offset="100%" stop-color="#2f8524"/>
+          </radialGradient>
+          <radialGradient id="btd5GrassHill" cx="48%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#9cf06b"/>
+            <stop offset="100%" stop-color="#4bb532"/>
+          </radialGradient>
+          <radialGradient id="btd5Sand" cx="50%" cy="50%" r="52%">
+            <stop offset="0%" stop-color="#fff0b8"/>
+            <stop offset="78%" stop-color="#f6c453"/>
+            <stop offset="100%" stop-color="#d9912b"/>
+          </radialGradient>
+        </defs>
 
-    <div class="menu-featured-row">
-      <button class="menu-btn challenge" id="btn-open-challenges">🎯 <span id="lbl-challenges">Desafíos</span><small>18 retos</small></button>
-      <button class="menu-btn sandbox" id="btn-open-sandbox">🧪 Sandbox<small>Prueba libre</small></button>
-      <button class="menu-btn editor" id="btn-open-editor">🗺️ <span id="lbl-editor">Editor Mapas</span><small>Crea rutas</small></button>
-    </div>
+        <!-- Espuma animada rodeando la costa -->
+        <path class="btd5-wave-foam" d="M72 340 C70 165, 250 62, 550 62 C850 62, 1028 165, 1028 338 C1028 505, 860 595, 550 595 C240 595, 74 510, 72 340 Z" fill="rgba(255,255,255,0.28)"/>
 
-    <div class="menu-buttons-grid">
-      <button class="menu-btn shop" id="btn-open-shop">
+        <!-- Playa de arena irregular -->
+        <path d="M98 338 C98 182, 268 82, 550 82 C832 82, 1002 182, 1002 336 C1002 486, 838 575, 550 575 C262 575, 98 492, 98 338 Z" fill="url(#btd5Sand)"/>
+
+        <!-- Muelle de madera + velero -->
+        <g>
+          <rect x="64" y="420" width="96" height="22" rx="4" fill="#8d5524" stroke="#4a2810" stroke-width="2.5" transform="rotate(-18 64 420)"/>
+          <line x1="82" y1="414" x2="88" y2="434" stroke="#4a2810" stroke-width="2"/>
+          <line x1="102" y1="408" x2="108" y2="428" stroke="#4a2810" stroke-width="2"/>
+          <line x1="122" y1="401" x2="128" y2="421" stroke="#4a2810" stroke-width="2"/>
+          <circle cx="62" cy="422" r="5" fill="#5d3316"/>
+          <g class="btd5-boat-bob">
+            <path d="M36 472 Q60 490 86 472 L80 462 L42 462 Z" fill="#a04000" stroke="#4a1d00" stroke-width="2"/>
+            <line x1="61" y1="462" x2="61" y2="430" stroke="#4a2810" stroke-width="3"/>
+            <polygon points="61,432 82,456 61,458" fill="#fff"/>
+          </g>
+        </g>
+
+        <!-- Borde de tierra / acantilado (profundidad 3D) -->
+        <path d="M126 334 C126 196, 286 104, 550 104 C814 104, 974 196, 974 334 C974 470, 816 552, 550 552 C284 552, 126 472, 126 334 Z" fill="#7d532b" stroke="#4e3015" stroke-width="3"/>
+
+        <!-- Meseta verde principal -->
+        <path d="M128 320 C128 186, 286 96, 550 96 C814 96, 972 186, 972 320 C972 454, 816 534, 550 534 C284 534, 128 456, 128 320 Z" fill="url(#btd5GrassMain)"/>
+
+        <!-- Parches de hierba en diferentes tonalidades -->
+        <ellipse cx="265" cy="240" rx="110" ry="62" fill="#46aa2e" opacity="0.45"/>
+        <ellipse cx="835" cy="245" rx="105" ry="60" fill="#46aa2e" opacity="0.45"/>
+        <ellipse cx="285" cy="435" rx="95" ry="52" fill="#3a9625" opacity="0.4"/>
+        <ellipse cx="820" cy="430" rx="98" ry="54" fill="#3a9625" opacity="0.4"/>
+
+        <!-- Colina central elevada -->
+        <ellipse cx="550" cy="316" rx="176" ry="110" fill="#2c7a1f" opacity="0.65"/>
+        <ellipse cx="550" cy="304" rx="166" ry="102" fill="url(#btd5GrassHill)" stroke="#3b9427" stroke-width="3"/>
+
+        <!-- Caminos de tierra conectando todas las zonas -->
+        <g fill="none" stroke="#9e6d3f" stroke-width="30" stroke-linecap="round">
+          <path d="M550 304 Q 365 268 215 240"/>
+          <path d="M550 304 Q 445 190 355 130"/>
+          <path d="M550 304 Q 550 185 550 96"/>
+          <path d="M550 304 Q 655 190 745 130"/>
+          <path d="M550 304 Q 735 268 898 235"/>
+          <path d="M550 304 Q 365 365 215 412"/>
+          <path d="M550 304 Q 455 425 375 492"/>
+          <path d="M550 304 Q 645 425 725 492"/>
+          <path d="M550 304 Q 735 365 890 412"/>
+        </g>
+        <g fill="none" stroke="#e4bc8a" stroke-width="19" stroke-linecap="round">
+          <path d="M550 304 Q 365 268 215 240"/>
+          <path d="M550 304 Q 445 190 355 130"/>
+          <path d="M550 304 Q 550 185 550 96"/>
+          <path d="M550 304 Q 655 190 745 130"/>
+          <path d="M550 304 Q 735 268 898 235"/>
+          <path d="M550 304 Q 365 365 215 412"/>
+          <path d="M550 304 Q 455 425 375 492"/>
+          <path d="M550 304 Q 645 425 725 492"/>
+          <path d="M550 304 Q 735 365 890 412"/>
+        </g>
+
+        <!-- Terraza de piedra alrededor del Mono Dorado -->
+        <ellipse cx="550" cy="306" rx="116" ry="70" fill="#7f8c8d" stroke="#4f5b62" stroke-width="3"/>
+        <ellipse cx="550" cy="300" rx="106" ry="62" fill="#d5dbdb" stroke="#95a5a6" stroke-width="2"/>
+        <ellipse cx="550" cy="300" rx="86" ry="48" fill="#eaecee" stroke="#bdc3c7" stroke-width="1.5" stroke-dasharray="10 6"/>
+
+        <!-- Rocas costeras y vegetación variada -->
+        <g>
+          <ellipse cx="146" cy="186" rx="22" ry="14" fill="#7f8c8d" stroke="#4a555a" stroke-width="2"/>
+          <ellipse cx="142" cy="182" rx="12" ry="6" fill="#a6b1b5"/>
+          <ellipse cx="955" cy="495" rx="24" ry="14" fill="#7f8c8d" stroke="#4a555a" stroke-width="2"/>
+          <ellipse cx="950" cy="490" rx="12" ry="6" fill="#a6b1b5"/>
+          <ellipse cx="968" cy="178" rx="18" ry="12" fill="#7f8c8d" stroke="#4a555a" stroke-width="2"/>
+        </g>
+
+        <!-- Árboles tropicales de copa elaborada -->
+        <g>
+          <circle cx="152" cy="328" r="24" fill="#1b6e26" stroke="#0f4717" stroke-width="2"/>
+          <circle cx="146" cy="322" r="18" fill="#2ecc71"/>
+          <circle cx="164" cy="316" r="13" fill="#58d68d"/>
+          <circle cx="946" cy="322" r="25" fill="#1b6e26" stroke="#0f4717" stroke-width="2"/>
+          <circle cx="940" cy="316" r="18" fill="#2ecc71"/>
+          <circle cx="956" cy="312" r="12" fill="#58d68d"/>
+          <circle cx="485" cy="524" r="18" fill="#1e8449" stroke="#145a32" stroke-width="2"/>
+          <circle cx="481" cy="520" r="12" fill="#52be80"/>
+          <circle cx="615" cy="524" r="18" fill="#1e8449" stroke="#145a32" stroke-width="2"/>
+          <circle cx="619" cy="520" r="12" fill="#52be80"/>
+        </g>
+
+        <!-- Palmeras animadas con cocos -->
+        <g class="btd5-palm-sway">
+          <path d="M128 242 Q108 186 126 142" stroke="#8d5524" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <ellipse cx="102" cy="142" rx="28" ry="8" fill="#1e8449" transform="rotate(-18 102 142)"/>
+          <ellipse cx="148" cy="144" rx="28" ry="8" fill="#27ae60" transform="rotate(20 148 144)"/>
+          <ellipse cx="126" cy="126" rx="26" ry="8" fill="#2ecc71"/>
+          <circle cx="122" cy="144" r="5" fill="#6e3a16"/>
+          <circle cx="131" cy="146" r="4.5" fill="#5d3012"/>
+        </g>
+        <g class="btd5-palm-sway alt">
+          <path d="M972 246 Q990 190 974 146" stroke="#8d5524" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <ellipse cx="950" cy="146" rx="28" ry="8" fill="#27ae60" transform="rotate(-16 950 146)"/>
+          <ellipse cx="996" cy="144" rx="28" ry="8" fill="#1e8449" transform="rotate(22 996 144)"/>
+          <ellipse cx="974" cy="128" rx="26" ry="8" fill="#2ecc71"/>
+          <circle cx="970" cy="146" r="5" fill="#6e3a16"/>
+          <circle cx="979" cy="148" r="4.5" fill="#5d3012"/>
+        </g>
+
+        <!-- Flores decorativas -->
+        <g>
+          <circle cx="290" cy="500" r="5" fill="#ff7675"/><circle cx="290" cy="500" r="2" fill="#ffeaa7"/>
+          <circle cx="810" cy="498" r="5" fill="#ff9ff3"/><circle cx="810" cy="498" r="2" fill="#fff"/>
+          <circle cx="445" cy="145" r="4.5" fill="#ffeaa7"/>
+          <circle cx="655" cy="145" r="4.5" fill="#74b9ff"/>
+          <circle cx="420" cy="390" r="4.5" fill="#ff7675"/>
+          <circle cx="680" cy="390" r="4.5" fill="#ffeaa7"/>
+        </g>
+      </svg>
+
+      <!-- ZONA CENTRAL: MONUMENTO DEL MONO DORADO + BOTÓN JUGAR INTEGRADO -->
+      <div class="btd5-center-play">
+        <svg class="btd5-monument-svg" viewBox="0 0 180 160" aria-hidden="true">
+          <ellipse cx="90" cy="138" rx="70" ry="18" fill="#9c7a06" stroke="#4e3604" stroke-width="3"/>
+          <ellipse cx="90" cy="131" rx="60" ry="14" fill="#ffe066"/>
+          <rect x="46" y="96" width="88" height="36" rx="8" fill="#d4ac0d" stroke="#5d4037" stroke-width="3"/>
+          <rect x="56" y="104" width="68" height="20" rx="5" fill="#f7dc6f" opacity="0.6"/>
+          <!-- Cuerpo y cabeza de la estatua -->
+          <circle cx="90" cy="64" r="30" fill="#ffd13b" stroke="#875a12" stroke-width="3"/>
+          <circle cx="58" cy="58" r="12" fill="#ffd13b" stroke="#875a12" stroke-width="3"/>
+          <circle cx="122" cy="58" r="12" fill="#ffd13b" stroke="#875a12" stroke-width="3"/>
+          <ellipse cx="90" cy="70" rx="18" ry="14" fill="#fff3b0"/>
+          <circle cx="80" cy="58" r="4" fill="#4a2810"/>
+          <circle cx="100" cy="58" r="4" fill="#4a2810"/>
+          <path d="M80 75 Q90 84 100 75" stroke="#4a2810" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <!-- Corona real -->
+          <polygon points="70,38 78,16 90,30 102,16 110,38" fill="#ff9f1a" stroke="#5d4037" stroke-width="2.5"/>
+          <circle cx="90" cy="24" r="3.2" fill="#e74c3c"/>
+        </svg>
+        <button class="btd5-play-banner" id="btn-open-map-select">▶ <span id="lbl-play">Jugar Partida</span></button>
+      </div>
+
+      <!-- 1. TIENDA (Zona comercial con toldo a rayas) -->
+      <button class="btd5-bldg bldg-shop" id="btn-open-shop" type="button">
         <span class="shop-badge-dot" id="shop-can-afford-badge" style="display:none;">¡NUEVO!</span>
-        🛒 <span id="lbl-shop">Tienda</span><small>Mejoras perm.</small>
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="44" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="16" y="38" width="80" height="42" rx="6" fill="#9c6230" stroke="#3e200b" stroke-width="3"/>
+          <rect x="26" y="50" width="60" height="22" rx="4" fill="#ffeaa7" stroke="#5d3316" stroke-width="2"/>
+          <polygon points="6,40 18,16 94,16 106,40" fill="#e74c3c" stroke="#641e16" stroke-width="3"/>
+          <polygon points="24,40 31,16 47,16 42,40" fill="#fff"/>
+          <polygon points="62,40 64,16 80,16 86,40" fill="#fff"/>
+          <rect x="20" y="68" width="14" height="12" rx="2" fill="#d4ac0d" stroke="#5d4037" stroke-width="1.5"/>
+          <circle cx="56" cy="61" r="8" fill="#ffd13b" stroke="#875a12" stroke-width="2"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-shop">Tienda</span></span>
+        <span class="btd5-bldg-sub">Mejoras perm.</span>
       </button>
-      <button class="menu-btn ach" id="btn-open-ach">🏆 <span id="lbl-ach">Logros</span><small>Medallas</small></button>
-      <button class="menu-btn stats" id="btn-open-stats">📊 <span id="lbl-stats">Estadísticas</span><small>Gráficas</small></button>
-      <button class="menu-btn opts" id="btn-open-options">⚙️ <span id="lbl-options">Opciones</span><small>Ajustes</small></button>
-      <button class="menu-btn lang" id="btn-open-language">🌐 <span id="lbl-language">Lenguaje</span><small>ES / EN</small></button>
-      <button class="menu-btn load" id="btn-home-guide">📖 <span id="lbl-guide-home">Guía</span><small>Enciclopedia</small></button>
+
+      <!-- 2. EDITOR DE MAPAS (Taller de construcción) -->
+      <button class="btd5-bldg bldg-editor" id="btn-open-editor" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="42" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="18" y="34" width="76" height="46" rx="6" fill="#16a085" stroke="#0b4f41" stroke-width="3"/>
+          <polygon points="8,38 56,10 104,38" fill="#f39c12" stroke="#7e5109" stroke-width="3"/>
+          <rect x="44" y="52" width="24" height="28" rx="4" fill="#4e2a0f" stroke="#2c1607" stroke-width="2"/>
+          <rect x="26" y="44" width="14" height="14" rx="2" fill="#d6eaf8" stroke="#0b4f41" stroke-width="2"/>
+          <rect x="72" y="44" width="14" height="14" rx="2" fill="#d6eaf8" stroke="#0b4f41" stroke-width="2"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-editor">Editor Mapas</span></span>
+        <span class="btd5-bldg-sub">Taller de rutas</span>
+      </button>
+
+      <!-- 3. DESAFÍOS (Arena con banderas ondeando) -->
+      <button class="btd5-bldg bldg-challenges" id="btn-open-challenges" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="44" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="16" y="36" width="80" height="44" rx="8" fill="#c0392b" stroke="#5b140d" stroke-width="3"/>
+          <rect x="22" y="12" width="4" height="26" fill="#ecf0f1"/>
+          <polygon class="btd5-flag-wave" points="26,12 48,18 26,24" fill="#ffd13b"/>
+          <rect x="86" y="12" width="4" height="26" fill="#ecf0f1"/>
+          <polygon class="btd5-flag-wave" points="86,12 64,18 86,24" fill="#ffd13b"/>
+          <circle cx="56" cy="58" r="15" fill="#fff" stroke="#5b140d" stroke-width="2"/>
+          <circle cx="56" cy="58" r="9" fill="#e74c3c"/>
+          <circle cx="56" cy="58" r="4" fill="#ffd13b"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-challenges">Desafíos</span></span>
+        <span class="btd5-bldg-sub">18 retos</span>
+      </button>
+
+      <!-- 4. SANDBOX (Laboratorio experimental con humo animado) -->
+      <button class="btd5-bldg bldg-sandbox" id="btn-open-sandbox" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="42" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="18" y="38" width="76" height="42" rx="8" fill="#2ecc71" stroke="#145a32" stroke-width="3"/>
+          <path d="M24 40 A32 26 0 0 1 88 40" fill="#a3e4d7" stroke="#145a32" stroke-width="3"/>
+          <rect x="70" y="10" width="10" height="20" rx="2" fill="#5d6d7e" stroke="#212f3d" stroke-width="2"/>
+          <circle class="btd5-smoke-puff" cx="75" cy="8" r="6" fill="rgba(255,255,255,0.85)"/>
+          <circle class="btd5-smoke-puff s2" cx="78" cy="4" r="5" fill="rgba(220,255,235,0.8)"/>
+          <circle cx="46" cy="58" r="9" fill="#1abc9c" stroke="#145a32" stroke-width="2"/>
+          <circle cx="68" cy="58" r="7" fill="#ffe066" stroke="#145a32" stroke-width="2"/>
+        </svg>
+        <span class="btd5-bldg-label">Sandbox</span>
+        <span class="btd5-bldg-sub">Laboratorio</span>
+      </button>
+
+      <!-- 5. LOGROS (Salón de trofeos) -->
+      <button class="btd5-bldg bldg-ach" id="btn-open-ach" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="42" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="18" y="36" width="76" height="44" rx="5" fill="#d4ac0d" stroke="#6e5604" stroke-width="3"/>
+          <polygon points="10,38 56,12 102,38" fill="#f9e79f" stroke="#7d6608" stroke-width="3"/>
+          <rect x="28" y="42" width="10" height="34" fill="#fff3b0"/>
+          <rect x="74" y="42" width="10" height="34" fill="#fff3b0"/>
+          <path d="M46 46 H66 V58 C66 64 46 64 46 58 Z" fill="#ffd13b" stroke="#5d4037" stroke-width="2"/>
+          <rect x="53" y="63" width="6" height="8" fill="#5d4037"/>
+          <rect x="48" y="70" width="16" height="5" rx="2" fill="#5d4037"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-ach">Logros</span></span>
+        <span class="btd5-bldg-sub">Trofeos y medallas</span>
+      </button>
+
+      <!-- 6. ESTADÍSTICAS (Centro de registros) -->
+      <button class="btd5-bldg bldg-stats" id="btn-open-stats" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="42" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="18" y="24" width="76" height="56" rx="8" fill="#2980b9" stroke="#154360" stroke-width="3"/>
+          <rect x="28" y="34" width="56" height="34" rx="5" fill="#ebf5fb" stroke="#154360" stroke-width="2"/>
+          <rect x="36" y="52" width="10" height="14" rx="1" fill="#2ecc71"/>
+          <rect x="51" y="43" width="10" height="23" rx="1" fill="#f39c12"/>
+          <rect x="66" y="38" width="10" height="28" rx="1" fill="#e74c3c"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-stats">Estadísticas</span></span>
+        <span class="btd5-bldg-sub">Gráficas</span>
+      </button>
+
+      <!-- 7. GUÍA (Biblioteca / Enciclopedia) -->
+      <button class="btd5-bldg bldg-guide" id="btn-home-guide" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="42" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="20" y="34" width="72" height="46" rx="6" fill="#a04000" stroke="#4a1d00" stroke-width="3"/>
+          <polygon points="10,36 56,12 102,36" fill="#f5cba7" stroke="#6e2c00" stroke-width="3"/>
+          <rect x="42" y="48" width="28" height="22" rx="3" fill="#fff" stroke="#4a1d00" stroke-width="2"/>
+          <line x1="56" y1="48" x2="56" y2="70" stroke="#4a1d00" stroke-width="2"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-guide-home">Guía</span></span>
+        <span class="btd5-bldg-sub">Enciclopedia</span>
+      </button>
+
+      <!-- 8. OPCIONES (Edificio de control) -->
+      <button class="btd5-bldg bldg-options" id="btn-open-options" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="40" ry="9" fill="rgba(0,0,0,0.25)"/>
+          <rect x="22" y="30" width="68" height="50" rx="8" fill="#5d6d7e" stroke="#212f3d" stroke-width="3"/>
+          <rect x="34" y="16" width="44" height="16" rx="4" fill="#85929e" stroke="#212f3d" stroke-width="2.5"/>
+          <circle cx="56" cy="56" r="14" fill="#d5dbdb" stroke="#212f3d" stroke-width="2.5"/>
+          <circle cx="56" cy="56" r="6" fill="#34495e"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-options">Opciones</span></span>
+        <span class="btd5-bldg-sub">Ajustes</span>
+      </button>
+
+      <!-- 9. LENGUAJE (Torre de comunicaciones) -->
+      <button class="btd5-bldg bldg-lang" id="btn-open-language" type="button">
+        <svg viewBox="0 0 112 92" aria-hidden="true">
+          <ellipse cx="56" cy="80" rx="34" ry="8" fill="rgba(0,0,0,0.25)"/>
+          <polygon points="44,78 56,44 68,78" fill="#6c3483" stroke="#3c1b4a" stroke-width="2.5"/>
+          <circle cx="56" cy="36" r="22" fill="#8e44ad" stroke="#4a235a" stroke-width="3"/>
+          <ellipse cx="56" cy="36" rx="10" ry="22" fill="none" stroke="#d7bde2" stroke-width="2"/>
+          <line x1="34" y1="36" x2="78" y2="36" stroke="#d7bde2" stroke-width="2"/>
+        </svg>
+        <span class="btd5-bldg-label"><span id="lbl-language">Lenguaje</span></span>
+        <span class="btd5-bldg-sub">ES / EN</span>
+      </button>
+      <!-- 10. BATTLES - ASSAULT LAN -->
+      <button class="btd5-bldg bldg-battles" id="btn-open-battles" type="button">
+        <svg viewBox="0 0 124 98" aria-hidden="true">
+          <ellipse cx="62" cy="84" rx="48" ry="10" fill="rgba(0,0,0,.28)"/>
+          <rect x="14" y="34" width="96" height="48" rx="6" fill="#7f2b22" stroke="#3b120e" stroke-width="3"/>
+          <rect x="18" y="22" width="16" height="16" rx="2" fill="#9c352b" stroke="#3b120e" stroke-width="2.5"/>
+          <rect x="90" y="22" width="16" height="16" rx="2" fill="#9c352b" stroke="#3b120e" stroke-width="2.5"/>
+          <polygon points="28,36 62,12 96,36" fill="#34495e" stroke="#1b2631" stroke-width="3"/>
+          <line x1="50" y1="22" x2="74" y2="34" stroke="#ffd13b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="74" y1="22" x2="50" y2="34" stroke="#ffd13b" stroke-width="3" stroke-linecap="round"/>
+          <rect x="48" y="54" width="28" height="28" rx="5" fill="#2c1607" stroke="#ffd13b" stroke-width="2"/>
+          <rect x="24" y="46" width="14" height="14" rx="2" fill="#f9e79f" stroke="#3b120e" stroke-width="2"/>
+          <rect x="86" y="46" width="14" height="14" rx="2" fill="#f9e79f" stroke="#3b120e" stroke-width="2"/>
+          <rect x="28" y="37" width="68" height="13" rx="3" fill="#1b2631" stroke="#ffd13b" stroke-width="1.6"/>
+          <text x="62" y="47" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffd13b">BATTLES</text>
+        </svg>
+        <span class="btd5-bldg-label" style="border-color:#e74c3c;">BATTLES</span>
+        <span class="btd5-bldg-sub">Assault LAN 1v1</span>
+      </button>
+
     </div>
   </div>
 </div>
 
+
 <!-- Selector de Mapa, Héroe, Dificultad y Jefes -->
 <div class="modal-overlay hidden" id="setup-modal">
-  <div class="modal-card">
-    <div class="modal-title" id="setup-title">🗺️ PREPARAR PARTIDA</div>
-
-    <div class="section-label">
-      <span id="lbl-choose-map">1. Selecciona un Mapa (13 oficiales + tus mapas)</span>
-    </div>
-    <div class="map-grid" id="map-selector"></div>
-
-    <div class="section-label">
-      <span id="lbl-choose-hero">2. Selecciona tu Héroe (Nv. 1 → 20)</span>
-    </div>
-    <div class="option-grid" id="hero-selector"></div>
-
-    <div class="section-label">
-      <span id="lbl-choose-diff">3. Selecciona la Dificultad</span>
-    </div>
-    <div class="option-grid" id="diff-selector"></div>
-
-    <div class="toggle-row">
-      <label class="toggle-label">
-        <input type="checkbox" id="chk-boss-mode" checked>
-        👑 Jefes Finales (R40, R60, R80, R100+)
-      </label>
-      <label class="toggle-label">
-        <input type="checkbox" id="chk-moab-scaling" checked>
-        🧬 Escalado HP/Vel MOAB (estilo original R81+)
-      </label>
+  <div class="modal-card btd6-setup-card">
+    <div class="btd6-map-topbar">
+      <div class="btd6-top-left">
+        <button class="btd6-pill-btn" id="btn-back-home" type="button">⬅️ <span id="lbl-back">Volver</span></button>
+        <div class="modal-title" id="setup-title" style="margin:0; font-size:17px;">🗺️ PREPARAR PARTIDA</div>
+        <span id="lbl-choose-map" hidden>1. Selecciona un Mapa</span>
+        <span class="btd6-map-count" id="btd6-map-count">13 mapas</span>
+      </div>
+      <div class="btd6-top-right">
+        <div class="btd6-search-wrap">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="map-search-input" placeholder="Buscar mapa..." autocomplete="off">
+        </div>
+        <button class="btd6-pill-btn" id="btn-toggle-custom-maps" type="button">🛠️ Custom</button>
+        <button class="btd6-pill-btn" id="btn-toggle-config-hero" type="button">🦸 Héroe</button>
+        <button class="btd6-pill-btn editor-btn" id="btn-setup-open-editor" type="button">✏️ Editor</button>
+      </div>
     </div>
 
-    <div style="display:flex; gap:10px; margin-top:12px;">
-      <button class="top-btn" id="btn-back-home" style="padding:12px 16px; font-size:14px;">⬅️ <span id="lbl-back">Volver</span></button>
-      <button class="primary-action" id="btn-start-game" style="margin-top:0;">🚀 <span id="lbl-launch">JUGAR PARTIDA</span></button>
+    <div class="btd6-carousel-wrap">
+      <button class="btd6-nav-arrow" id="map-page-prev" type="button" aria-label="Página anterior">◀</button>
+      <div class="btd6-map-grid" id="map-selector"></div>
+      <button class="btd6-nav-arrow" id="map-page-next" type="button" aria-label="Página siguiente">▶</button>
+    </div>
+
+    <div class="btd6-pagination-bar">
+      <div class="btd6-page-dots" id="map-page-dots"></div>
+      <span id="map-page-indicator">Página 1 / 1</span>
+    </div>
+
+    <div class="btd6-config-drawer" id="btd6-config-drawer">
+      <div class="section-label" style="margin-top:0;">
+        <span id="lbl-choose-hero">2. Selecciona tu Héroe (Nv. 1 → 20)</span>
+      </div>
+      <div class="option-grid" id="hero-selector"></div>
+
+      <div class="section-label">
+        <span id="lbl-choose-diff">3. Selecciona la Dificultad</span>
+      </div>
+      <div class="option-grid" id="diff-selector"></div>
+
+      <div class="toggle-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-boss-mode" checked>
+          👑 Jefes Finales (R40, R60, R80, R100+)
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-moab-scaling" checked>
+          🧬 Escalado HP/Vel MOAB (estilo original R81+)
+        </label>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="primary-action" id="btn-start-game" style="margin-top:0;">🚀 <span id="lbl-launch">JUGAR PARTIDA</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -2092,6 +3126,185 @@ const AudioSys = {
 /* ============================================================================
    3. 12 MAPAS OFICIALES + TEMAS PARA EDITOR DE MAPAS
    ============================================================================ */
+/* ============================================================================
+   MOTOR VISUAL ESTILO BLOONS TD 5 (JUEGO + MINIATURAS + EDITOR)
+   ============================================================================ */
+const BTD5Art = {
+  tileCache: {},
+  seeded(seed) {
+    let s = (Math.floor(seed) || 1) % 2147483647;
+    if (s <= 0) s += 2147483646;
+    return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  },
+  getPattern(ctx, key, size, drawFn) {
+    if (!this.tileCache[key]) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      drawFn(c.getContext('2d'), size, this.seeded(key.length * 917 + key.charCodeAt(0) * 31));
+      this.tileCache[key] = c;
+    }
+    return ctx.createPattern(this.tileCache[key], 'repeat');
+  },
+  paintBiome(ctx, key, baseA, baseB, detailFn, vignetteAlpha = 0.24) {
+    const g = ctx.createLinearGradient(0, 0, 900, 620);
+    g.addColorStop(0, baseA); g.addColorStop(1, baseB);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 620);
+    const pat = this.getPattern(ctx, 'tile_' + key, 128, detailFn);
+    if (pat) { ctx.fillStyle = pat; ctx.fillRect(0, 0, 900, 620); }
+    const vg = ctx.createRadialGradient(450, 310, 220, 450, 310, 590);
+    vg.addColorStop(0, 'rgba(255,250,220,0.06)');
+    vg.addColorStop(1, `rgba(12,20,10,${vignetteAlpha})`);
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, 900, 620);
+  },
+  // Sombra consistente (luz desde arriba-izquierda hacia abajo-derecha)
+  shadow(c, x, y, rx, ry, alpha = 0.28) {
+    c.save(); c.fillStyle = `rgba(15, 18, 12, ${alpha})`;
+    c.beginPath(); c.ellipse(x + 5, y + 7, rx, ry, 0.12, 0, Math.PI * 2); c.fill();
+    c.restore();
+  },
+  // Copa lobulada orgánica estilo BTD5 (adiós árboles de un solo círculo)
+  foliageBlob(c, cx, cy, r, lobes, seed, colDark, colMid, colLight) {
+    const rnd = this.seeded(seed);
+    const trace = (ox, oy, sc) => {
+      c.beginPath();
+      for (let i = 0; i < lobes * 2; i++) {
+        const a = (i * Math.PI) / lobes;
+        const rad = r * sc * (i % 2 === 0 ? 0.92 + rnd() * 0.22 : 0.72 + rnd() * 0.12);
+        const px = cx + ox + Math.cos(a) * rad, py = cy + oy + Math.sin(a) * rad;
+        if (i === 0) c.moveTo(px, py);
+        else {
+          const pa = ((i - 0.5) * Math.PI) / lobes;
+          const cpR = r * sc * 1.06;
+          c.quadraticCurveTo(cx + ox + Math.cos(pa) * cpR, cy + oy + Math.sin(pa) * cpR, px, py);
+        }
+      }
+      c.closePath();
+    };
+    c.fillStyle = colDark; trace(0, 0, 1.0); c.fill();
+    c.strokeStyle = 'rgba(10,25,10,0.45)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = colMid; trace(-r * 0.1, -r * 0.12, 0.78); c.fill();
+    c.fillStyle = colLight; trace(-r * 0.22, -r * 0.24, 0.44); c.fill();
+  },
+  // Roca facetada con luz, grietas y musgo o nieve opcional
+  rockPoly(c, r, seed, dark, mid, light, capCol) {
+    const rnd = this.seeded(seed);
+    const pts = [];
+    const n = 7;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + (rnd() - 0.5) * 0.28;
+      const rad = r * (0.76 + rnd() * 0.34);
+      pts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad * 0.82 });
+    }
+    this.shadow(c, 0, 0, r * 0.95, r * 0.72, 0.3);
+    c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath();
+    c.fillStyle = dark; c.fill();
+    c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 2; c.stroke();
+    // Faceta media
+    c.beginPath();
+    c.moveTo(pts[0].x * 0.85, pts[0].y * 0.85);
+    c.lineTo(pts[2].x * 0.5, pts[2].y * 0.5);
+    c.lineTo(pts[4].x * 0.9, pts[4].y * 0.9);
+    c.lineTo(pts[5].x * 0.92, pts[5].y * 0.92);
+    c.lineTo(pts[6].x * 0.9, pts[6].y * 0.9);
+    c.closePath(); c.fillStyle = mid; c.fill();
+    // Faceta iluminada arriba-izquierda
+    c.beginPath();
+    c.moveTo(-r * 0.55, -r * 0.35);
+    c.lineTo(r * 0.12, -r * 0.55);
+    c.lineTo(r * 0.05, -r * 0.05);
+    c.lineTo(-r * 0.45, r * 0.05);
+    c.closePath(); c.fillStyle = light; c.fill();
+    // Grieta sutil
+    c.strokeStyle = 'rgba(0,0,0,0.32)'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(r * 0.05, -r * 0.05); c.lineTo(r * 0.35, r * 0.25); c.lineTo(r * 0.22, r * 0.52); c.stroke();
+    if (capCol) {
+      c.fillStyle = capCol;
+      c.beginPath(); c.ellipse(-r * 0.18, -r * 0.28, r * 0.42, r * 0.22, -0.35, 0, Math.PI * 2); c.fill();
+    }
+  },
+  // Convierte waypoints ortogonales en nodos curvos compatibles con samplePathNodes()
+  smoothNodes(pts, radius = 52) {
+    return pts.map((p, i) => ({
+      x: p.x, y: p.y,
+      mode: (i === 0 || i === pts.length - 1) ? 'straight' : 'round',
+      radius: (i === 0 || i === pts.length - 1) ? 0 : radius,
+      inDx: 0, inDy: 0, outDx: 0, outDy: 0
+    }));
+  },
+  // Terrazas/acantilados visuales con sombra de borde
+  drawCliffPlateau(c, x, y, w, h, rad, sideCol, topCol) {
+    this.shadow(c, x + w * 0.5 + 3, y + h * 0.5 + 6, w * 0.51, h * 0.5, 0.28);
+    c.fillStyle = sideCol;
+    c.beginPath(); c.roundRect(x, y + 10, w, h, rad); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,0.32)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = topCol;
+    c.beginPath(); c.roundRect(x, y, w, h, rad); c.fill();
+    c.strokeStyle = 'rgba(255,245,215,0.22)'; c.lineWidth = 2; c.stroke();
+  }
+};
+
+/* ---------- Texturas base de biomas (se cachean una sola vez) ---------- */
+const BIOME_PAINTERS = {
+  grass(c, sz, r) {
+    for (let i = 0; i < 42; i++) {
+      c.fillStyle = i % 2 ? 'rgba(34,95,24,0.16)' : 'rgba(148,225,95,0.14)';
+      c.beginPath(); c.ellipse(r()*sz, r()*sz, 8 + r()*14, 5 + r()*9, r()*Math.PI, 0, Math.PI*2); c.fill();
+    }
+    c.lineWidth = 1.6; c.lineCap = 'round';
+    for (let i = 0; i < 55; i++) {
+      const x = r()*sz, y = r()*sz;
+      c.strokeStyle = i % 3 ? 'rgba(28,85,20,0.42)' : 'rgba(175,235,105,0.38)';
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - 2, y - 5 - r()*3);
+      c.moveTo(x + 2, y); c.lineTo(x + 4, y - 4 - r()*3); c.stroke();
+    }
+  },
+  sand(c, sz, r) {
+    c.strokeStyle = 'rgba(130,68,18,0.14)'; c.lineWidth = 3;
+    for (let y = 10; y < sz; y += 22) {
+      c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(sz*0.33, y-7, sz*0.66, y+7, sz, y); c.stroke();
+    }
+    for (let i = 0; i < 90; i++) {
+      c.fillStyle = i % 2 ? 'rgba(110,55,15,0.22)' : 'rgba(255,245,215,0.28)';
+      c.beginPath(); c.arc(r()*sz, r()*sz, 1 + r()*1.8, 0, Math.PI*2); c.fill();
+    }
+  },
+  basalt(c, sz, r) {
+    for (let i = 0; i < 26; i++) {
+      c.fillStyle = i % 2 ? 'rgba(10,8,9,0.26)' : 'rgba(95,82,84,0.18)';
+      c.beginPath(); c.ellipse(r()*sz, r()*sz, 8 + r()*16, 6 + r()*10, r()*3, 0, Math.PI*2); c.fill();
+    }
+    c.strokeStyle = 'rgba(255,95,30,0.22)'; c.lineWidth = 1.6;
+    for (let i = 0; i < 5; i++) {
+      let x = r()*sz, y = r()*sz;
+      c.beginPath(); c.moveTo(x, y);
+      for (let k = 0; k < 4; k++) { x += (r()-0.5)*34; y += (r()-0.5)*34; c.lineTo(x, y); }
+      c.stroke();
+    }
+  },
+  snow(c, sz, r) {
+    for (let i = 0; i < 20; i++) {
+      c.fillStyle = i % 2 ? 'rgba(130,175,215,0.18)' : 'rgba(255,255,255,0.32)';
+      c.beginPath(); c.ellipse(r()*sz, r()*sz, 12 + r()*18, 6 + r()*10, -0.3, 0, Math.PI*2); c.fill();
+    }
+    for (let i = 0; i < 28; i++) {
+      c.fillStyle = 'rgba(255,255,255,0.65)';
+      c.beginPath(); c.arc(r()*sz, r()*sz, 1.3 + r()*1.2, 0, Math.PI*2); c.fill();
+    }
+  },
+  cobble(c, sz, r) {
+    const h = 16, w = 24;
+    for (let row = 0; row < sz / h; row++) {
+      const off = (row % 2) * (w / 2);
+      for (let col = -1; col <= sz / w; col++) {
+        const shade = Math.floor(r() * 26) - 13;
+        c.fillStyle = `rgba(${145+shade},${142+shade},${138+shade},0.28)`;
+        c.strokeStyle = 'rgba(30,32,38,0.32)'; c.lineWidth = 1.5;
+        c.beginPath(); c.roundRect(col*w + off + 1, row*h + 1, w - 2, h - 2, 4); c.fill(); c.stroke();
+      }
+    }
+  }
+};
+
 const MAP_THEMES = {
   meadow: {
     name: '🌿 Pradera',
@@ -2181,6 +3394,58 @@ const MAP_THEMES = {
     }
   }
 };
+
+
+// Acabado BTD5: textura procedural cacheada y viñeta en los biomas clásicos.
+const BTD5_THEME_TEXTURES = {
+  meadow: ['grass','#4f9e36','#347b28'], desert: ['sand','#e6a84e','#b9682c'],
+  volcano: ['basalt','#393236','#171416'], snow: ['snow','#edf7fc','#a9cce3'],
+  tropical: ['sand','#f4d477','#d5a74d'], fortress: ['cobble','#66727c','#3d4852'],
+  swamp: ['grass','#647b3b','#344a25'], night: ['basalt','#34445a','#151c2a'],
+  stone: ['cobble','#92999a','#626b70'], ocean: ['snow','#1f78a5','#0d3d60']
+};
+Object.entries(BTD5_THEME_TEXTURES).forEach(([id, cfg]) => {
+  const theme = MAP_THEMES[id];
+  if (!theme || theme._btd5Wrapped) return;
+  const original = theme.drawBg;
+  theme.drawBg = function(ctx, t, wz) {
+    original.call(this, ctx, t, wz);
+    const painter = BIOME_PAINTERS[cfg[0]];
+    if (painter) {
+      ctx.save();
+      ctx.globalAlpha = id === 'ocean' ? 0.10 : 0.20;
+      const pat = BTD5Art.getPattern(ctx, 'overlay_'+id, 128, painter);
+      if (pat) { ctx.fillStyle = pat; ctx.fillRect(0,0,900,620); }
+      ctx.restore();
+    }
+    const vg = ctx.createRadialGradient(450,310,210,450,310,590);
+    vg.addColorStop(0,'rgba(255,250,220,0.015)');
+    vg.addColorStop(1,'rgba(10,18,12,0.16)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,900,620);
+  };
+  theme._btd5Wrapped = true;
+});
+// Biomas adicionales disponibles automáticamente en la pestaña Terreno.
+function addBTD5Biome(id, name, painter, colors, roadStyle) {
+  MAP_THEMES[id] = {
+    name,
+    drawBg(ctx,t,wz) {
+      BTD5Art.paintBiome(ctx,id,colors[0],colors[1],BIOME_PAINTERS[painter],0.20);
+      if (id === 'jungle') {
+        ctx.save(); ctx.globalAlpha=.22; ctx.strokeStyle='#173e24'; ctx.lineWidth=7;
+        for(let i=0;i<9;i++){ctx.beginPath();ctx.moveTo(i*120,0);ctx.quadraticCurveTo(i*120+55,210,i*120-20,420);ctx.stroke();}
+        ctx.restore();
+      }
+      drawWaterZones(ctx,wz,t);
+    },
+    drawRoad(ctx,pts,w){drawStyledRoad(ctx,pts,w,roadStyle);}
+  };
+}
+addBTD5Biome('jungle','🌴 Selva Maya','grass',['#4d9b48','#174d36'],'jungle');
+addBTD5Biome('city','🏙️ Parque Urbano','cobble',['#7fbd68','#397e45'],'park');
+addBTD5Biome('harbor','⚓ Puerto Tropical','sand',['#4fc3c8','#176f88'],'wood');
+addBTD5Biome('mountain','🏔️ Montaña Alpina','snow',['#d8e8ed','#7194a5'],'stone');
+addBTD5Biome('mesa','🌅 Mesa del Crepúsculo','sand',['#d78b55','#65415d'],'mesa');
 
 /* === EXTENSIONES BTD6 DEL EDITOR: 4 BIOMAS, 10 ESTILOS, ÁREAS, ESTAMPAS Y PROPS === */
 MAP_THEMES.swamp = {
@@ -2303,6 +3568,57 @@ const PROP_TYPES = {
   log:       { name: 'Tronco',  icon: '🪵', r: 18, block: true },
   sunflower: { name: 'Girasol', icon: '🌻', r: 16, block: false }
 };
+
+// BTD5: catálogo ampliado de recursos; se conservan las claves antiguas para mapas guardados.
+Object.assign(PROP_TYPES, {
+  tree:         { name: 'Roble',      icon: '🌳', r: 26, block: true,  cat: 'nature' },
+  pine:         { name: 'Pino',       icon: '🌲', r: 24, block: true,  cat: 'nature' },
+  snow_pine:    { name: 'Pino Nevado',icon: '🎄', r: 24, block: true,  cat: 'nature' },
+  sakura:       { name: 'Cerezo',     icon: '🌸', r: 26, block: true,  cat: 'nature' },
+  palm:         { name: 'Palmera',    icon: '🌴', r: 25, block: true,  cat: 'nature' },
+  fern:         { name: 'Helecho',    icon: '🌿', r: 18, block: false, cat: 'nature' },
+  bush:         { name: 'Arbusto',    icon: '🫐', r: 18, block: true,  cat: 'nature' },
+  cactus:       { name: 'Cactus',     icon: '🌵', r: 18, block: true,  cat: 'nature' },
+  rock:         { name: 'Roca',       icon: '🪨', r: 19, block: true,  cat: 'nature' },
+  crystal:      { name: 'Cristal',    icon: '💎', r: 19, block: true,  cat: 'nature' },
+  lava:         { name: 'Cráter',     icon: '🌋', r: 25, block: true,  cat: 'nature' },
+  log:          { name: 'Tronco',     icon: '🪵', r: 18, block: true,  cat: 'nature' },
+  sunflower:    { name: 'Girasol',    icon: '🌻', r: 15, block: false, cat: 'nature' },
+  // Edificios y construcciones
+  cabin:        { name: 'Cabaña',     icon: '🏠', r: 28, block: true,  cat: 'buildings' },
+  house:        { name: 'Casa Ciudad',icon: '🏘️', r: 30, block: true,  cat: 'buildings' },
+  castle_tower: { name: 'Torre Cast.',icon: '🏰', r: 28, block: true,  cat: 'buildings' },
+  temple:       { name: 'Templo Maya',icon: '🛕', r: 34, block: true,  cat: 'buildings' },
+  lighthouse:   { name: 'Faro',       icon: '🗼', r: 24, block: true,  cat: 'buildings' },
+  tiki_hut:     { name: 'Choza Tiki', icon: '🛖', r: 26, block: true,  cat: 'buildings' },
+  windmill:     { name: 'Molino',     icon: '🌬️', r: 26, block: true,  cat: 'buildings' },
+  machinery:    { name: 'Maquinaria', icon: '⚙️', r: 26, block: true,  cat: 'buildings' },
+  tent:         { name: 'Carpa',      icon: '⛺', r: 24, block: true,  cat: 'buildings' },
+  // Agua y puentes
+  bridge_wood:  { name: 'Puente Mad.',icon: '🌉', r: 32, block: false, cat: 'water' },
+  bridge_stone: { name: 'Puente Pied',icon: '🏛️', r: 32, block: false, cat: 'water' },
+  dock:         { name: 'Muelle',     icon: '🛶', r: 28, block: false, cat: 'water' },
+  sailboat:     { name: 'Velero',     icon: '⛵', r: 26, block: true,  cat: 'water' },
+  rowboat:      { name: 'Bote Remos', icon: '🚣', r: 20, block: true,  cat: 'water' },
+  lilypad:      { name: 'Nenúfar',    icon: '🪷', r: 14, block: false, cat: 'water' },
+  // Objetos y detalles urbanos
+  fountain:     { name: 'Fuente',     icon: '⛲', r: 28, block: true,  cat: 'objects' },
+  statue:       { name: 'Estatua',    icon: '🗿', r: 20, block: true,  cat: 'objects' },
+  totem:        { name: 'Tótem',      icon: '🗿', r: 19, block: true,  cat: 'objects' },
+  lamp:         { name: 'Farola',     icon: '💡', r: 12, block: false, cat: 'objects' },
+  fence:        { name: 'Valla',      icon: '🚧', r: 22, block: false, cat: 'objects' },
+  signpost:     { name: 'Cartel',     icon: '🪧', r: 14, block: false, cat: 'objects' },
+  barrel:       { name: 'Barril',     icon: '🛢️', r: 12, block: true,  cat: 'objects' },
+  crate:        { name: 'Caja',       icon: '📦', r: 16, block: true,  cat: 'objects' },
+  umbrella:     { name: 'Sombrilla',  icon: '⛱️', r: 22, block: true,  cat: 'objects' }
+});
+// Compatibilidad: categoriza también los props originales que ya existían.
+Object.entries(PROP_TYPES).forEach(([key, def]) => {
+  if (!def.cat) def.cat = ['tree','pine','palm','cactus','rock','lava','bush','log','sunflower'].includes(key) ? 'nature'
+    : ['cabin','tent'].includes(key) ? 'buildings'
+    : ['lilypad'].includes(key) ? 'water' : 'objects';
+});
+
 
 const PATH_COLORS = ['#2ecc71', '#3498db', '#f39c12', '#e056fd'];
 
@@ -2646,34 +3962,68 @@ function drawStyledRoad(ctx, pts, w, styleId = 'dirt', opts = {}) {
   const st = PATH_STYLES[styleId] || PATH_STYLES.dirt;
   if (!pts || pts.length < 2) return;
   if (st.hidden) {
-    if (opts.inEditor && opts.showGuides !== false) {
-      strokePolyLine(ctx, pts, 3, 'rgba(255,255,255,0.75)', [8, 8]);
-    }
+    if (opts.inEditor && opts.showGuides !== false) strokePolyLine(ctx, pts, 3, 'rgba(255,255,255,0.75)', [8, 8]);
     return;
   }
-  strokePolyLine(ctx, pts, w + 10, 'rgba(0,0,0,0.22)');
-  strokePolyLine(ctx, pts, w + 8, st.border);
-  if (st.rim) strokePolyLine(ctx, pts, w + 3, st.rim);
+  // 1) Sombra exterior + transición natural hacia el terreno
+  strokePolyLine(ctx, pts, w + 16, 'rgba(0,0,0,0.16)');
+  strokePolyLine(ctx, pts, w + 10, st.border);
+  if (st.rim) strokePolyLine(ctx, pts, w + 4, st.rim);
   strokePolyLine(ctx, pts, w, st.mid);
   if (st.inner) strokePolyLine(ctx, pts, Math.max(4, w - 16), st.inner);
+
+  // 2) Huellas/texturas por tramos (deterministas para no parpadear)
+  const rnd = BTD5Art.seeded(pts.length * 41 + Math.round(w));
+  ctx.save();
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const seg = Math.hypot(b.x - a.x, b.y - a.y);
+    if (seg < 2) continue;
+    const ang = Math.atan2(b.y - a.y, b.x - a.x);
+    const nx = -Math.sin(ang), ny = Math.cos(ang);
+    const steps = Math.max(1, Math.floor(seg / 20));
+    for (let k = 0; k < steps; k++) {
+      const f = (k + 0.5) / steps;
+      const mx = a.x + (b.x - a.x) * f, my = a.y + (b.y - a.y) * f;
+      const side = (k % 2 === 0 ? 1 : -1) * (w * 0.5 + 3 + rnd() * 4);
+      if (styleId === 'dirt' || styleId === 'park' || styleId === 'sand' || styleId === 'mesa') {
+        // Guijarros en bordes y pequeñas motas internas
+        ctx.fillStyle = rnd() > 0.45 ? 'rgba(95,70,45,0.45)' : 'rgba(255,245,220,0.35)';
+        ctx.beginPath(); ctx.ellipse(mx + nx * side, my + ny * side, 2.6 + rnd()*2.2, 1.8 + rnd()*1.4, ang, 0, Math.PI*2); ctx.fill();
+        if (rnd() > 0.55) {
+          ctx.fillStyle = 'rgba(110,75,40,0.18)';
+          ctx.beginPath(); ctx.arc(mx + nx * (rnd()-0.5)*w*0.55, my + ny * (rnd()-0.5)*w*0.55, 2 + rnd()*2, 0, Math.PI*2); ctx.fill();
+        }
+      } else if (styleId === 'stone' || styleId === 'cobble' || styleId === 'jungle') {
+        ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
+        ctx.strokeStyle = 'rgba(30,36,42,0.28)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(-7, -w * 0.42 + (k % 2) * 8, 14, w * 0.36, 3); ctx.stroke();
+        ctx.restore();
+      } else if (styleId === 'ice') {
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath(); ctx.ellipse(mx + nx * (rnd()-0.5)*w*0.5, my + ny * (rnd()-0.5)*w*0.5, 4, 2, ang, 0, Math.PI*2); ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
+
   if (st.dashed) strokePolyLine(ctx, pts, 2, st.dashed, [10, 12]);
   if (st.laneDash) strokePolyLine(ctx, pts, 3, st.laneDash, [14, 14]);
   if (st.planks) {
     ctx.save();
     let acc = 0;
-    ctx.fillStyle = '#6e4720';
     for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i], b = pts[i + 1];
-      const seg = Math.hypot(b.x - a.x, b.y - a.y);
+      const a = pts[i], b = pts[i + 1], seg = Math.hypot(b.x - a.x, b.y - a.y);
       if (seg < 0.01) continue;
       const ang = Math.atan2(b.y - a.y, b.x - a.x);
       let d = 14 - acc;
       while (d <= seg) {
-        const t = d / seg;
-        const px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
-        ctx.save();
-        ctx.translate(px, py); ctx.rotate(ang);
-        ctx.fillRect(-2.5, -w * 0.48, 5, w * 0.96);
+        const t = d / seg, px = a.x + (b.x - a.x) * t, py = a.y + (b.y - a.y) * t;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
+        ctx.fillStyle = '#5e3a19'; ctx.fillRect(-3, -w * 0.48, 6, w * 0.96);
+        ctx.fillStyle = '#b98348'; ctx.fillRect(-2, -w * 0.44, 4, w * 0.88);
+        ctx.fillStyle = '#3e2712';
+        ctx.fillRect(-1, -w * 0.41, 2, 2); ctx.fillRect(-1, w * 0.39, 2, 2);
         ctx.restore();
         d += 14;
       }
@@ -3010,22 +4360,169 @@ function getAllMapsList() {
   return [...Object.values(MAPS), ...state.customMaps.map(buildCustomMapObj)];
 }
 
-function drawWaterZones(ctx, zones, t) {
-  (zones || []).forEach(z => {
-    if (z.type === 'circle') {
-      ctx.save();
-      ctx.fillStyle = '#d4ac0d';
-      ctx.beginPath(); ctx.arc(z.x, z.y, z.r + 6, 0, Math.PI * 2); ctx.fill();
-      const wg = ctx.createRadialGradient(z.x - 12, z.y - 12, 8, z.x, z.y, z.r);
-      wg.addColorStop(0, '#5dade2'); wg.addColorStop(1, '#1b4f72');
-      ctx.fillStyle = wg;
-      ctx.beginPath(); ctx.arc(z.x, z.y, z.r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 2;
-      const r1 = ((t * 16) % Math.max(10, z.r - 10)) + 6;
-      ctx.beginPath(); ctx.arc(z.x, z.y, r1, 0, Math.PI * 2); ctx.stroke();
+
+/* === COMPOSICIONES ESCÉNICAS BTD5 PARA LOS 13 MAPAS OFICIALES ===
+   Los IDs, waypoints y waterZones originales se mantienen intactos. */
+const BTD5_OFFICIAL_DECOR = {
+  meadow: [
+    {type:'cabin',x:790,y:535,r:27},{type:'windmill',x:820,y:85,r:23},
+    {type:'fence',x:40,y:385,r:24},{type:'barrel',x:735,y:575,r:12},
+    {type:'bush',x:155,y:55,r:17},{type:'sunflower',x:350,y:570,r:15},
+    {type:'lilypad',x:825,y:265,r:14}
+  ],
+  monkeylane: [
+    {type:'fountain',x:455,y:315,r:26},{type:'house',x:835,y:55,r:25},
+    {type:'lamp',x:305,y:55,r:12},{type:'lamp',x:720,y:555,r:12},
+    {type:'dock',x:650,y:502,r:25},
+    {type:'rowboat',x:650,y:502,r:17}
+  ],
+  canyon: [
+    {type:'palm',x:535,y:310,r:25},{type:'tent',x:850,y:560,r:22},
+    {type:'barrel',x:50,y:565,r:12},{type:'rock',x:850,y:65,r:21},
+    {type:'cactus',x:850,y:225,r:19},{type:'fence',x:45,y:90,r:25}
+  ],
+  volcano: [
+    {type:'machinery',x:80,y:80,r:25},{type:'machinery',x:830,y:565,r:24},
+    {type:'barrel',x:60,y:470,r:13},{type:'rock',x:850,y:70,r:20},
+    {type:'lava',x:450,y:590,r:25},{type:'signpost',x:760,y:245,r:14}
+  ],
+  archipelago: [
+    {type:'tiki_hut',x:80,y:535,r:24},{type:'lighthouse',x:840,y:75,r:23},
+    {type:'dock',x:295,y:465,r:27},{type:'sailboat',x:445,y:75,r:22},
+    {type:'palm',x:70,y:285,r:23},{type:'crate',x:835,y:550,r:15}
+  ],
+  highlandlagoon: [
+    {type:'snow_pine',x:65,y:565,r:25},{type:'snow_pine',x:850,y:70,r:25},
+    {type:'cabin',x:840,y:550,r:25},{type:'dock',x:645,y:310,r:27},
+    {type:'rock',x:560,y:65,r:18},{type:'fern',x:80,y:300,r:18}
+  ],
+  mirrorlake: [
+    {type:'sakura',x:80,y:75,r:26},{type:'sakura',x:825,y:545,r:26},
+    {type:'bridge_stone',x:410,y:335,r:30},{type:'lamp',x:450,y:65,r:12},
+    {type:'lilypad',x:245,y:335,r:13},{type:'lilypad',x:580,y:335,r:13}
+  ],
+  fortress: [
+    {type:'castle_tower',x:55,y:65,r:27},{type:'castle_tower',x:845,y:65,r:27},
+    {type:'castle_tower',x:55,y:565,r:27},{type:'castle_tower',x:845,y:565,r:27},
+    {type:'fountain',x:450,y:300,r:24},{type:'lamp',x:450,y:65,r:12},
+    {type:'barrel',x:90,y:300,r:13}
+  ],
+  emeraldfalls: [
+    {type:'temple',x:845,y:535,r:30},{type:'fern',x:80,y:300,r:19},
+    {type:'fern',x:820,y:250,r:18},{type:'palm',x:60,y:565,r:24},
+    {type:'totem',x:350,y:160,r:19},{type:'lilypad',x:635,y:455,r:13}
+  ],
+  coralatoll: [
+    {type:'lighthouse',x:75,y:75,r:23},{type:'tiki_hut',x:825,y:545,r:24},
+    {type:'umbrella',x:170,y:540,r:21},{type:'palm',x:830,y:80,r:24},
+    {type:'sailboat',x:450,y:310,r:22},{type:'dock',x:630,y:455,r:25},
+    {type:'lilypad',x:450,y:330,r:13}
+  ],
+  crystalvalley: [
+    {type:'crystal',x:80,y:80,r:24},{type:'crystal',x:825,y:545,r:25},
+    {type:'snow_pine',x:75,y:550,r:24},{type:'snow_pine',x:830,y:75,r:24},
+    {type:'cabin',x:820,y:300,r:25},{type:'rock',x:80,y:300,r:19},
+    {type:'lamp',x:450,y:65,r:12}
+  ],
+  twilightmesa: [
+    {type:'windmill',x:820,y:80,r:25},{type:'cactus',x:70,y:540,r:19},
+    {type:'house',x:830,y:550,r:25},{type:'barrel',x:80,y:80,r:13},
+    {type:'rock',x:450,y:55,r:20},{type:'signpost',x:75,y:300,r:14},
+    {type:'fence',x:825,y:300,r:24}
+  ],
+  oakforest: [
+    {type:'cabin',x:820,y:85,r:26},{type:'tent',x:80,y:540,r:22},
+    {type:'log',x:820,y:545,r:19},{type:'pine',x:75,y:75,r:25},
+    {type:'pine',x:830,y:300,r:24},{type:'bush',x:75,y:300,r:18},
+    {type:'barrel',x:450,y:575,r:13}
+  ]
+};
+Object.entries(BTD5_OFFICIAL_DECOR).forEach(([id, additions]) => {
+  const map = MAPS[id];
+  if (!map) return;
+  map.decor = (map.decor || []).concat(additions);
+  const originalBg = map.drawBg;
+  const biomeByMap = {
+    meadow:'grass', monkeylane:'grass', canyon:'sand', volcano:'basalt',
+    archipelago:'sand', highlandlagoon:'snow', mirrorlake:'grass', fortress:'cobble',
+    emeraldfalls:'grass', coralatoll:'sand', crystalvalley:'snow',
+    twilightmesa:'sand', oakforest:'grass'
+  };
+  const painter = BIOME_PAINTERS[biomeByMap[id]];
+  if (originalBg && painter) {
+    map.drawBg = function(ctx,t) {
+      originalBg.call(this,ctx,t);
+      ctx.save(); ctx.globalAlpha = 0.13;
+      const pat = BTD5Art.getPattern(ctx,'map_detail_'+id,128,painter);
+      if (pat) { ctx.fillStyle=pat; ctx.fillRect(0,0,900,620); }
       ctx.restore();
+    };
+  }
+});
+
+
+function drawWaterZones(ctx, zones, t) {
+  (zones || []).forEach((z, zi) => {
+    const drawPondPath = (infl = 0) => {
+      ctx.beginPath();
+      if (z.type === 'circle') {
+        const lobes = 18;
+        for (let i = 0; i <= lobes; i++) {
+          const a = (i / lobes) * Math.PI * 2;
+          const wob = 1 + Math.sin(a * 3 + zi * 1.7) * 0.045 + Math.cos(a * 5 + zi) * 0.03;
+          const rr = (z.r + infl) * wob;
+          const px = z.x + Math.cos(a) * rr, py = z.y + Math.sin(a) * rr;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      } else {
+        ctx.roundRect(z.x - infl, z.y - infl, z.w + infl * 2, z.h + infl * 2, 18);
+      }
+    };
+
+    ctx.save();
+    // Orilla de tierra/arena húmeda + sombra de zanja
+    drawPondPath(11); ctx.fillStyle = 'rgba(55,40,20,0.28)'; ctx.fill();
+    drawPondPath(8);  ctx.fillStyle = '#c9a66b'; ctx.fill();
+    drawPondPath(4);  ctx.fillStyle = '#e7cf98'; ctx.fill();
+    // Recorte batimétrico
+    drawPondPath(0);
+    const cx = z.type === 'circle' ? z.x : z.x + z.w * 0.5;
+    const cy = z.type === 'circle' ? z.y : z.y + z.h * 0.5;
+    const rad = z.type === 'circle' ? z.r : Math.max(z.w, z.h) * 0.6;
+    const wg = ctx.createRadialGradient(cx - rad * 0.2, cy - rad * 0.2, rad * 0.08, cx, cy, rad);
+    wg.addColorStop(0, '#58c4dd'); wg.addColorStop(0.55, '#1e88b8'); wg.addColorStop(1, '#124e73');
+    ctx.fillStyle = wg; ctx.fill(); ctx.clip();
+
+    // Espuma animada en orilla
+    ctx.strokeStyle = 'rgba(225,250,255,0.45)'; ctx.lineWidth = 4;
+    drawPondPath(-3 + Math.sin(t * 2.4 + zi) * 1.6); ctx.stroke();
+
+    // Ondas concéntricas y destello
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+    const rr1 = ((t * 14) % Math.max(12, rad * 0.7)) + 8;
+    ctx.beginPath(); ctx.arc(cx - 4, cy + 2, rr1, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.beginPath(); ctx.ellipse(cx - rad * 0.28, cy - rad * 0.26, rad * 0.25, rad * 0.12, -0.5, 0, Math.PI * 2); ctx.fill();
+
+    // Nenúfares + flor de loto (solo en estanques circulares)
+    if (z.type === 'circle' && z.r >= 38) {
+      const pads = [[0.42, -0.22, 9, true], [-0.46, 0.28, 10, false], [0.22, 0.5, 8, false]];
+      pads.forEach(([ox, oy, pr, lotus]) => {
+        const px = cx + ox * z.r, py = cy + oy * z.r;
+        ctx.fillStyle = '#27ae60'; ctx.strokeStyle = '#145a32'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.arc(px, py, pr, 0.35, Math.PI * 2 - 0.35); ctx.closePath(); ctx.fill(); ctx.stroke();
+        if (lotus) {
+          ctx.fillStyle = '#ff9ff3';
+          for (let k = 0; k < 5; k++) {
+            const a = (k * Math.PI * 2) / 5;
+            ctx.beginPath(); ctx.ellipse(px + Math.cos(a)*4, py + Math.sin(a)*4, 3.6, 2, a, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.fillStyle = '#ffd13b'; ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI*2); ctx.fill();
+        }
+      });
     }
+    ctx.restore();
   });
 }
 
@@ -3115,6 +4612,33 @@ function isBloonFortifiable(type) {
 }
 function getFortifiedHpMult(type) {
   return FORTIFIED_HP_MULT[type] || 3; // Si se fuerza en Sandbox sobre un globo básico
+}
+
+// Tipos que pueden ser Regrow (en BTD6: bloons normales, excluye dirigibles y jefes)
+const REGROWABLE_TYPES = new Set([
+  'blue', 'green', 'yellow', 'pink', 'black', 'white', 'zebra', 'lead', 'rainbow', 'ceramic'
+]);
+// Siguiente capa hacia arriba al regenerarse (inverso de children)
+const REGROW_PARENT_MAP = {
+  red: 'blue',
+  blue: 'green',
+  green: 'yellow',
+  yellow: 'pink',
+  pink: 'black',      // también puede ser 'white' si su origen era white
+  black: 'zebra',
+  white: 'zebra',
+  zebra: 'rainbow',
+  lead: 'ceramic',
+  rainbow: 'ceramic'
+};
+// Intervalo base de regeneración (BTD6 ≈ 3.0s, ligeramente más rápido en dificultades altas)
+function getRegrowInterval() {
+  const map = { easy: 3.4, normal: 3.0, hard: 2.6, impoppable: 2.3 };
+  return map[state.diffId] || 3.0;
+}
+function isBloonRegrowable(type) {
+  const def = BLOON_TYPES[type];
+  return !!(def && !def.blimp && !def.isBoss && REGROWABLE_TYPES.has(type));
 }
 
 const HERO_DEFS = {
@@ -4115,6 +5639,7 @@ const state = {
   globalSlowTimer: 0,
   cashFrac: 0,
   aimingMortarId: null,
+  aimingDartlingId: null,
   explosions: [],
   bloonEffects: [],
   screenShake: 0,
@@ -4244,7 +5769,9 @@ function buildPathGeometry(mapOrWaypoints) {
     });
   } else {
     const arr = Array.isArray(mapOrWaypoints) ? mapOrWaypoints : (mapOrWaypoints && mapOrWaypoints.waypoints) || [];
-    const m = buildSinglePathMetrics(arr);
+    const smooth = (!Array.isArray(mapOrWaypoints) && mapOrWaypoints && mapOrWaypoints.id && !mapOrWaypoints.isCustom)
+      ? samplePathNodes(BTD5Art.smoothNodes(arr, 48)) : arr;
+    const m = buildSinglePathMetrics(smooth);
     built.push({ ...m, width: (mapOrWaypoints && mapOrWaypoints.roadWidth) || 42, style: 'dirt', color: '#2ecc71', name: 'Camino 1' });
   }
   if (!built.length) built.push({ pts: [], totalLen: 0, width: 42, style: 'dirt', color: '#2ecc71', name: 'Camino 1' });
@@ -4394,14 +5921,22 @@ function getBossForWave(w) {
 
 function generateWave(w) {
   const q = [];
-  const push = (type, count, spacing = 0.45, camo = false, fortified = false) => {
+  const push = (type, count, spacing = 0.45, camo = false, fortified = false, regrow = false) => {
     const def = BLOON_TYPES[type];
     const isCamo = !!camo || !!(def && def.camo);
     const isFort = !!fortified && !!(def && !def.isBoss);
+    const isReg = !!regrow && isBloonRegrowable(type);
     for (let i = 0; i < count; i++) {
-      q.push({ type, delay: spacing, camo: isCamo, fortified: isFort });
+      q.push({ type, delay: spacing, camo: isCamo, fortified: isFort, regrow: isReg });
     }
   };
+  const diffRegrow = state.diffId === 'easy' ? 0 : state.diffId === 'normal' ? 1 : 2;
+  if (w === 11 || w === 12) push('blue', 4 + diffRegrow * 2, 0.45, false, false, true);
+  if (w === 16) push('green', 6 + diffRegrow * 2, 0.38, false, false, true);
+  if (w === 18) push('pink', 5 + diffRegrow * 2, 0.32, false, false, true);
+  if (w === 22) push('zebra', 4 + diffRegrow * 2, 0.4, w >= 22 && diffRegrow > 0, false, true);
+  if (w === 26) push('rainbow', 4 + diffRegrow * 2, 0.35, false, false, true);
+  if (w === 32) push('ceramic', 3 + diffRegrow * 2, 0.45, true, true, true); // Camo + Fort + Regrow
   if (w <= 3) { push('red', 10 + w * 4, 0.55); if (w === 3) push('blue', 6, 0.5); }
   else if (w === 4) { push('blue', 14, 0.45); push('green', 6, 0.5); }
   else if (w === 5) { push('green', 16, 0.4); push('yellow', 5, 0.5); }
@@ -4746,7 +6281,11 @@ function placeTower(x, y, type) {
     ballisticCd: 0,
     mortarX: type === 'mortar' ? getPointOnRoadDist(state.totalPathLen * 0.28).x : 0,
     mortarY: type === 'mortar' ? getPointOnRoadDist(state.totalPathLen * 0.28).y : 0,
-    mortarFollow: false
+    mortarFollow: false,
+    // Apuntado manual del Lanzadardos (estilo BTD5)
+    dartlingMode: type === 'dartling' ? 'follow' : null,
+    dartlingX: type === 'dartling' ? (x + 120) : 0,
+    dartlingY: type === 'dartling' ? y : 0
   };
 
   state.towers.push(tower);
@@ -4850,6 +6389,9 @@ function spawnBloon(type, dist = 0, extra = {}) {
   const ch = getActiveChallenge();
   const isFort = !!extra.fortified && !def.isBoss;
   const isCamo = !!(extra.camo || def.camo);
+  const isRegrow = !!extra.regrow && !def.blimp && !def.isBoss;
+  const regrowOrigin = isRegrow ? (extra.regrowOrigin || type) : null;
+  const regrowOrigFort = isRegrow ? !!(extra.regrowOrigFort ?? extra.fortified) : false;
   const isSuperCer = (type === 'ceramic' && state.moabScalingEnabled && state.wave > 80);
   let hp = isSuperCer ? 60 : def.hp;
   if (isFort) hp = Math.round(hp * getFortifiedHpMult(type));
@@ -4894,7 +6436,12 @@ function spawnBloon(type, dist = 0, extra = {}) {
     rockPhaseImmune: false,
     ...extra,
     camo: isCamo,
-    fortified: isFort
+    fortified: isFort,
+    regrow: isRegrow,
+    regrowOrigin,
+    regrowOrigFort,
+    regrowTimer: isRegrow ? getRegrowInterval() : 0,
+    regrowFlash: 0
   };
   state.bloons.push(bloon);
   if (def.isBoss) {
@@ -5062,7 +6609,11 @@ function damageBloon(b, dmg, opts = {}) {
         spawnBloon(childType, Math.max(0, b.dist - idx * 8), {
           pathIdx: b.pathIdx,
           camo: !!b.camo,
-          fortified: passFortified
+          fortified: passFortified,
+          regrow: !!b.regrow,
+          regrowOrigin: b.regrow ? (b.regrowOrigin || b.type) : null,
+          regrowOrigFort: b.regrow ? !!b.regrowOrigFort : false,
+          regrowTimer: b.regrow ? getRegrowInterval() : 0
         });
       });
     }
@@ -5419,6 +6970,54 @@ function fireTower(t, target, dt) {
     return;
   }
 
+  // Disparo manual del Lanzadardos (estilo Bloons TD 5)
+  if (t.type === 'dartling') {
+    const tx = t.dartlingX != null ? t.dartlingX : t.x + 120;
+    const ty = t.dartlingY != null ? t.dartlingY : t.y;
+    t.angle = Math.atan2(ty - t.y, tx - t.x);
+    if ((state.inWave || state.bloons.length > 0) && t.cooldown <= 0) {
+      const superMode = t.ability === 'superclub' && t.abilityActive > 0;
+      t.cooldown = superMode ? Math.min(effRate, 0.1) : effRate;
+      t.shotsFired++;
+      let shotDmg = totalDmg;
+      if (t.critEvery && t.shotsFired % t.critEvery === 0) {
+        shotDmg *= 3.5;
+        spawnFloatingText(tx, ty - 16, `CRIT ${Math.round(shotDmg)}!`, '#ff9f43');
+        AudioSys.play('crit');
+      }
+      const multi = t.multishot || 1;
+      const spread = multi > 1 ? 0.14 : 0.04;
+      const isExpl = !!(t.isBomb || t.projType === 'bomb' || t.projType === 'missile');
+      for (let m = 0; m < multi; m++) {
+        const offset = multi > 1
+          ? (m - (multi - 1) / 2) * spread
+          : (Math.random() - 0.5) * spread;
+        const a = t.angle + offset;
+        state.projectiles.push({
+          x: t.x + Math.cos(t.angle) * 18,
+          y: t.y + Math.sin(t.angle) * 18,
+          vx: Math.cos(a) * (t.projSpeed || 620),
+          vy: Math.sin(a) * (t.projSpeed || 620),
+          r: t.projType === 'plasma' ? 7 : 5,
+          damage: shotDmg,
+          pierce: t.pierce,
+          life: 1.65,
+          projType: t.projType,
+          splash: t.splash || 0,
+          isBomb: isExpl,
+          isSharp: !isExpl && t.projType !== 'plasma',
+          canPopLead: t.canPopLead || isExpl,
+          moabMult: t.moabMult || 1,
+          canSeeCamo: canTowerSeeCamo(t),
+          decamo: !!t.decamo,
+          hitIds: new Set(),
+          ownerId: t.id
+        });
+      }
+    }
+    return;
+  }
+
   if (!target) return;
   t.angle = Math.atan2(target.y - t.y, target.x - t.x);
   if (t.cooldown > 0) return;
@@ -5587,12 +7186,12 @@ function update(dt) {
       const pMode = getActiveMap().pathMode || 'alt';
       if (pMode === 'all' && pCount > 1 && !(BLOON_TYPES[next.type] && BLOON_TYPES[next.type].isBoss)) {
         for (let pi = 0; pi < pCount; pi++) {
-          spawnBloon(next.type, 0, { pathIdx: pi, camo: !!next.camo, fortified: !!next.fortified });
+          spawnBloon(next.type, 0, { pathIdx: pi, camo: !!next.camo, fortified: !!next.fortified, regrow: !!next.regrow });
         }
       } else {
         const idx = pMode === 'group' ? (Math.floor(state.pathSpawnCursor / 5) % pCount) : (state.pathSpawnCursor % pCount);
         state.pathSpawnCursor++;
-        spawnBloon(next.type, 0, { pathIdx: idx, camo: !!next.camo, fortified: !!next.fortified });
+        spawnBloon(next.type, 0, { pathIdx: idx, camo: !!next.camo, fortified: !!next.fortified, regrow: !!next.regrow });
       }
       state.spawnQueue.shift();
     }
@@ -5783,6 +7382,47 @@ function update(dt) {
     const prevX = b.x, prevY = b.y;
     if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - effDt);
     if (b.scalePulse > 0) b.scalePulse = Math.max(0, b.scalePulse - effDt * 7.5);
+    // Regeneración estilo BTD6
+    if (b.regrowFlash > 0) b.regrowFlash = Math.max(0, b.regrowFlash - effDt);
+    if (b.regrow && b.hp > 0) {
+      const defNow = BLOON_TYPES[b.type];
+      const needsLayerRegrow = b.regrowOrigin && b.type !== b.regrowOrigin;
+      const needsHpRegrow = b.type === 'ceramic' && b.hp < b.maxHp;
+      if (needsLayerRegrow || needsHpRegrow) {
+        b.regrowTimer -= effDt;
+        if (b.regrowTimer <= 0) {
+          b.regrowTimer = getRegrowInterval();
+          b.regrowFlash = 0.45;
+          b.scalePulse = 1.0;
+          if (needsHpRegrow && !needsLayerRegrow) {
+            // Cerámica dañada recupera parte de su escudo
+            b.hp = Math.min(b.maxHp, b.hp + Math.max(1, Math.round(b.maxHp * 0.25)));
+          } else if (needsLayerRegrow) {
+            let nextType = REGROW_PARENT_MAP[b.type];
+            // Respetar rama exacta si su origen era blanco o plomo
+            if (b.type === 'pink' && b.regrowOrigin === 'white') nextType = 'white';
+            if (b.type === 'black' && b.regrowOrigin === 'lead') nextType = 'lead';
+            if (nextType && BLOON_TYPES[nextType]) {
+              const nextDef = BLOON_TYPES[nextType];
+              const isSuperCer = (nextType === 'ceramic' && state.moabScalingEnabled && state.wave > 80);
+              const restoreFort = !!(b.regrowOrigFort && isBloonFortifiable(nextType));
+              let newHp = isSuperCer ? 60 : nextDef.hp;
+              if (restoreFort) newHp = Math.round(newHp * getFortifiedHpMult(nextType));
+              b.type = nextType;
+              b.fortified = restoreFort;
+              b.hp = newHp;
+              b.maxHp = newHp;
+              b.r = nextDef.r;
+              b.speed = nextDef.speed * getFreeplaySpeedMult(state.wave) *
+                        DIFFICULTIES[state.diffId].speedMult *
+                        (ch && ch.bloonSpeedMult ? ch.bloonSpeedMult : 1);
+            }
+          }
+          // Partículas verdes/blancas de regeneración
+          spawnParticles(b.x, b.y, '#7bed9f', 4);
+        }
+      }
+    }
 
     b.dist += b.speed * sm * effDt;
     const pos = getPosAtDist(b.dist, b.pathIdx || 0);
@@ -6964,83 +8604,261 @@ function drawTowerVisual(c, t, now, isPreview = false) {
 }
 
 function drawDecor(targetCtx, items) {
-  (items || []).forEach(d => {
-    targetCtx.save();
-    targetCtx.translate(d.x, d.y);
-    if (d.rot) targetCtx.rotate((d.rot * Math.PI) / 180);
-    if (d.scale && d.scale !== 1) targetCtx.scale(d.scale, d.scale);
+  (items || []).forEach((d, idx) => {
+    const c = targetCtx;
+    c.save();
+    c.translate(d.x, d.y);
+    if (d.rot) c.rotate((d.rot * Math.PI) / 180);
+    if (d.scale && d.scale !== 1) c.scale(d.scale, d.scale);
     const r = d.r || 22;
-    if (d.type === 'tree') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.22)'; targetCtx.beginPath(); targetCtx.arc(4, 6, r, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#1e8449'; targetCtx.beginPath(); targetCtx.arc(0, 0, r, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#2ecc71'; targetCtx.beginPath(); targetCtx.arc(-5, -5, r * 0.65, 0, Math.PI * 2); targetCtx.fill();
-    } else if (d.type === 'pine') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.22)'; targetCtx.beginPath(); targetCtx.arc(4, 5, r, 0, Math.PI * 2); targetCtx.fill();
-      ['#0e6251', '#148f77', '#1abc9c'].forEach((col, i) => {
-        const rr = r * (1 - i * 0.28);
-        targetCtx.fillStyle = col; targetCtx.beginPath();
-        for (let k = 0; k < 12; k++) {
-          const rad = k % 2 === 0 ? rr : rr * 0.62;
-          const a = (Math.PI / 6) * k + i * 0.25;
-          k === 0 ? targetCtx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad) : targetCtx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    const seed = Math.round(d.x * 13 + d.y * 7 + idx * 19);
+
+    if (d.type === 'tree' || d.type === 'sakura') {
+      const isS = d.type === 'sakura';
+      BTD5Art.shadow(c, 2, 4, r * 0.96, r * 0.86, 0.28);
+      // Tronco visible en la base
+      c.fillStyle = '#5d3a1a'; c.beginPath(); c.roundRect(-r * 0.17, r * 0.1, r * 0.34, r * 0.72, 4); c.fill();
+      c.fillStyle = '#805227'; c.beginPath(); c.roundRect(-r * 0.1, r * 0.12, r * 0.14, r * 0.68, 3); c.fill();
+      BTD5Art.foliageBlob(c, 0, -r * 0.08, r * 0.92, 7, seed,
+        isS ? '#c05c8c' : '#1b6633', isS ? '#f79ac0' : '#2e9e4f', isS ? '#ffd6e7' : '#65d65c');
+      if (isS) {
+        c.fillStyle = '#fff0f6';
+        for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(Math.cos(k*1.3)*r*0.42, Math.sin(k*1.8)*r*0.35-r*0.1, 2.3, 0, Math.PI*2); c.fill(); }
+      }
+    } else if (d.type === 'pine' || d.type === 'snow_pine') {
+      const isSnow = d.type === 'snow_pine';
+      BTD5Art.shadow(c, 2, 3, r * 0.9, r * 0.82, 0.3);
+      const layers = isSnow ? ['#16443f', '#246b62', '#d7ebf5', '#f6fbff'] : ['#0d4234', '#166b52', '#26946b', '#43bd87'];
+      layers.forEach((col, i) => {
+        const rr = r * (1.0 - i * 0.22);
+        c.fillStyle = col; c.beginPath();
+        for (let k = 0; k < 14; k++) {
+          const rad = k % 2 === 0 ? rr : rr * 0.56;
+          const a = (Math.PI / 7) * k + i * 0.28 + (seed % 5) * 0.1;
+          k === 0 ? c.moveTo(Math.cos(a)*rad, Math.sin(a)*rad) : c.lineTo(Math.cos(a)*rad, Math.sin(a)*rad);
         }
-        targetCtx.closePath(); targetCtx.fill();
+        c.closePath(); c.fill();
+        if (i === 0) { c.strokeStyle = 'rgba(0,0,0,0.42)'; c.lineWidth = 1.6; c.stroke(); }
       });
     } else if (d.type === 'palm') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.2)'; targetCtx.beginPath(); targetCtx.arc(5, 6, r * 0.85, 0, Math.PI * 2); targetCtx.fill();
+      BTD5Art.shadow(c, 6, 8, r * 0.85, r * 0.65, 0.24);
+      // Tronco curvado con anillos
+      c.strokeStyle = '#734b24'; c.lineWidth = r * 0.3; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-r * 0.2, r * 0.45); c.quadraticCurveTo(0, r * 0.15, 0, -r * 0.05); c.stroke();
+      for (let i = 0; i < 7; i++) {
+        c.save(); c.rotate((Math.PI * 2 / 7) * i + 0.2);
+        c.fillStyle = i % 2 ? '#1e8449' : '#2ecc71';
+        c.beginPath(); c.moveTo(0, 0);
+        c.quadraticCurveTo(r * 0.55, -r * 0.3, r * 1.12, 0);
+        c.quadraticCurveTo(r * 0.55, r * 0.25, 0, 0); c.fill();
+        c.strokeStyle = '#0e4d28'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(r * 0.95, 0); c.stroke();
+        c.restore();
+      }
+      [[-4,-3],[4,-2],[0,4]].forEach(([cx,cy]) => { c.fillStyle = '#5c3614'; c.beginPath(); c.arc(cx, cy, 4.2, 0, Math.PI*2); c.fill(); });
+    } else if (d.type === 'fern') {
       for (let i = 0; i < 6; i++) {
-        targetCtx.save(); targetCtx.rotate((Math.PI * 2 / 6) * i);
-        targetCtx.fillStyle = '#27ae60'; targetCtx.beginPath(); targetCtx.ellipse(r * 0.55, 0, r * 0.55, r * 0.22, 0, 0, Math.PI * 2); targetCtx.fill();
-        targetCtx.restore();
+        c.save(); c.rotate((Math.PI / 3) * i);
+        c.fillStyle = i % 2 ? '#239b56' : '#58d68d';
+        c.beginPath(); c.moveTo(0,0); c.quadraticCurveTo(r*0.5, -r*0.26, r, 0); c.quadraticCurveTo(r*0.5, r*0.26, 0,0); c.fill();
+        c.restore();
       }
-      targetCtx.fillStyle = '#7e5109'; targetCtx.beginPath(); targetCtx.arc(0, 0, 5, 0, Math.PI * 2); targetCtx.fill();
-    } else if (d.type === 'rock') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.22)'; targetCtx.beginPath(); targetCtx.ellipse(3, 5, r, r * 0.78, 0.2, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#626567'; targetCtx.beginPath(); targetCtx.ellipse(0, 0, r, r * 0.78, 0.2, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#909497'; targetCtx.beginPath(); targetCtx.ellipse(-r * 0.25, -r * 0.2, r * 0.45, r * 0.3, 0, 0, Math.PI * 2); targetCtx.fill();
-    } else if (d.type === 'cactus') {
-      targetCtx.fillStyle = '#196f3d'; targetCtx.beginPath(); targetCtx.arc(0, 0, r * 0.75, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#27ae60'; targetCtx.beginPath(); targetCtx.arc(-3, -3, r * 0.4, 0, Math.PI * 2); targetCtx.fill();
-    } else if (d.type === 'lava') {
-      targetCtx.fillStyle = '#c0392b'; targetCtx.beginPath(); targetCtx.arc(0, 0, r, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#f39c12'; targetCtx.beginPath(); targetCtx.arc(0, 0, r * 0.65, 0, Math.PI * 2); targetCtx.fill();
     } else if (d.type === 'bush') {
-      [[-r*0.35, 3, r*0.52], [r*0.35, 2, r*0.5], [0, -r*0.25, r*0.62]].forEach(([bx,by,br]) => {
-        targetCtx.fillStyle = '#1e8449'; targetCtx.beginPath(); targetCtx.arc(bx, by, br, 0, Math.PI * 2); targetCtx.fill();
+      BTD5Art.shadow(c, 1, 3, r * 0.85, r * 0.65, 0.25);
+      BTD5Art.foliageBlob(c, 0, 0, r * 0.85, 6, seed, '#1a6633', '#27ae60', '#58d68d');
+      [[-5,-4,'#ff6b6b'],[6,2,'#ffeaa7'],[-2,6,'#ff6b6b']].forEach(([bx,by,bc]) => {
+        c.fillStyle = bc; c.beginPath(); c.arc(bx, by, 2.5, 0, Math.PI*2); c.fill();
       });
-      targetCtx.fillStyle = '#2ecc71'; targetCtx.beginPath(); targetCtx.arc(-3, -5, r * 0.35, 0, Math.PI * 2); targetCtx.fill();
-    } else if (d.type === 'crate') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.25)'; targetCtx.fillRect(-r*0.7+3, -r*0.7+4, r*1.4, r*1.4);
-      targetCtx.fillStyle = '#b9770e'; targetCtx.strokeStyle = '#5d3304'; targetCtx.lineWidth = 3;
-      targetCtx.fillRect(-r*0.7, -r*0.7, r*1.4, r*1.4); targetCtx.strokeRect(-r*0.7, -r*0.7, r*1.4, r*1.4);
-      targetCtx.beginPath(); targetCtx.moveTo(-r*0.7, -r*0.7); targetCtx.lineTo(r*0.7, r*0.7); targetCtx.stroke();
-    } else if (d.type === 'cabin') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.25)'; targetCtx.fillRect(-r*0.85+4, -r*0.65+5, r*1.7, r*1.3);
-      targetCtx.fillStyle = '#a04000'; targetCtx.strokeStyle = '#4a1b04'; targetCtx.lineWidth = 3;
-      targetCtx.beginPath(); targetCtx.roundRect(-r*0.85, -r*0.65, r*1.7, r*1.3, 4); targetCtx.fill(); targetCtx.stroke();
-      targetCtx.strokeStyle = '#f5cba7'; targetCtx.beginPath(); targetCtx.moveTo(-r*0.85, 0); targetCtx.lineTo(r*0.85, 0); targetCtx.stroke();
-    } else if (d.type === 'totem') {
-      targetCtx.fillStyle = '#7f8c8d'; targetCtx.strokeStyle = '#2c3e50'; targetCtx.lineWidth = 2.5;
-      targetCtx.beginPath(); targetCtx.roundRect(-r*0.65, -r*0.8, r*1.3, r*1.6, 5); targetCtx.fill(); targetCtx.stroke();
-      targetCtx.fillStyle = '#2c3e50'; targetCtx.fillRect(-r*0.35, -r*0.3, r*0.2, r*0.25); targetCtx.fillRect(r*0.15, -r*0.3, r*0.2, r*0.25);
-    } else if (d.type === 'tent') {
-      targetCtx.fillStyle = 'rgba(0,0,0,0.22)'; targetCtx.beginPath(); targetCtx.arc(4, 5, r * 0.85, 0, Math.PI * 2); targetCtx.fill();
-      targetCtx.fillStyle = '#d35400'; targetCtx.beginPath();
-      targetCtx.moveTo(0, -r*0.85); targetCtx.lineTo(r*0.85, r*0.65); targetCtx.lineTo(-r*0.85, r*0.65); targetCtx.closePath(); targetCtx.fill();
-      targetCtx.strokeStyle = '#ffeaa7'; targetCtx.lineWidth = 2; targetCtx.stroke();
-    } else if (d.type === 'log') {
-      targetCtx.fillStyle = '#6e4720'; targetCtx.strokeStyle = '#3e2712'; targetCtx.lineWidth = 2;
-      targetCtx.beginPath(); targetCtx.roundRect(-r*0.95, -r*0.36, r*1.9, r*0.72, 6); targetCtx.fill(); targetCtx.stroke();
-      targetCtx.fillStyle = '#d2a679'; targetCtx.beginPath(); targetCtx.ellipse(r*0.85, 0, r*0.2, r*0.33, 0, 0, Math.PI * 2); targetCtx.fill();
-    } else if (d.type === 'sunflower') {
+    } else if (d.type === 'rock') {
+      BTD5Art.rockPoly(c, r, seed, '#4b5156', '#798188', '#b2bcc4', seed % 3 === 0 ? '#3f8c46' : null);
+    } else if (d.type === 'crystal') {
+      BTD5Art.shadow(c, 1, 3, r * 0.85, r * 0.55, 0.28);
+      [[-0.35, -0.35, 0.8, '#54c8ff'], [0.35, 0.4, 0.72, '#9b59b6'], [0, -0.05, 1.0, '#74e6ff']].forEach(([ox, ang, sc, col]) => {
+        c.save(); c.translate(ox * r, 0); c.rotate(ang);
+        c.fillStyle = col; c.strokeStyle = 'rgba(255,255,255,0.65)'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(0, -r * sc); c.lineTo(r * 0.34 * sc, -r * 0.1); c.lineTo(0, r * 0.38 * sc); c.lineTo(-r * 0.34 * sc, -r * 0.1); c.closePath();
+        c.fill(); c.stroke(); c.restore();
+      });
+    } else if (d.type === 'cactus') {
+      BTD5Art.shadow(c, 2, 4, r * 0.8, r * 0.55, 0.26);
+      c.strokeStyle = '#0e4524'; c.lineWidth = 2; c.fillStyle = '#229954';
+      c.beginPath(); c.roundRect(-r * 0.32, -r * 0.9, r * 0.64, r * 1.4, r * 0.3); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(-r * 0.85, -r * 0.35, r * 0.6, r * 0.36, 6); c.fill(); c.stroke();
+      c.beginPath(); c.roundRect(r * 0.25, -r * 0.5, r * 0.58, r * 0.36, 6); c.fill(); c.stroke();
+      c.fillStyle = '#ff6b9d'; c.beginPath(); c.arc(0, -r * 0.9, 4.5, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'cabin' || d.type === 'house') {
+      const isCity = d.type === 'house';
+      BTD5Art.shadow(c, 4, 6, r * 1.05, r * 0.85, 0.34);
+      // Base tejado a dos aguas
+      c.fillStyle = isCity ? '#c0392b' : '#8d431e';
+      c.strokeStyle = isCity ? '#5c1a13' : '#3d1a09'; c.lineWidth = 2.4;
+      c.beginPath(); c.roundRect(-r, -r * 0.72, r * 2, r * 1.44, 5); c.fill(); c.stroke();
+      // Vertiente iluminada superior
+      c.fillStyle = isCity ? '#e74c3c' : '#b85d2e';
+      c.beginPath(); c.roundRect(-r + 2, -r * 0.7, r * 2 - 4, r * 0.68, 3); c.fill();
+      // Cumbrera + tejas + chimenea
+      c.strokeStyle = '#f5cba7'; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(-r, 0); c.lineTo(r, 0); c.stroke();
+      c.fillStyle = '#5d6d7e'; c.strokeStyle = '#2c3e50'; c.lineWidth = 1.6;
+      c.fillRect(r * 0.32, -r * 0.52, r * 0.34, r * 0.34); c.strokeRect(r * 0.32, -r * 0.52, r * 0.34, r * 0.34);
+      c.fillStyle = '#1c2833'; c.beginPath(); c.arc(r * 0.49, -r * 0.35, r * 0.1, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'castle_tower') {
+      BTD5Art.shadow(c, 5, 6, r * 1.05, r * 1.02, 0.36);
+      c.fillStyle = '#7f8c8d'; c.strokeStyle = '#2c3e50'; c.lineWidth = 2.5;
+      c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#a6b1b5'; c.beginPath(); c.arc(-2, -2, r * 0.72, 0, Math.PI * 2); c.fill();
       for (let i = 0; i < 8; i++) {
-        targetCtx.save(); targetCtx.rotate((Math.PI / 4) * i);
-        targetCtx.fillStyle = '#f1c40f'; targetCtx.beginPath(); targetCtx.ellipse(r * 0.55, 0, r * 0.4, r * 0.18, 0, 0, Math.PI * 2); targetCtx.fill();
-        targetCtx.restore();
+        c.save(); c.rotate((Math.PI / 4) * i);
+        c.fillStyle = '#d0d7da'; c.strokeStyle = '#2c3e50'; c.lineWidth = 1.2;
+        c.fillRect(-5, -r - 2, 10, 7); c.strokeRect(-5, -r - 2, 10, 7);
+        c.restore();
       }
-      targetCtx.fillStyle = '#5d3316'; targetCtx.beginPath(); targetCtx.arc(0, 0, r * 0.38, 0, Math.PI * 2); targetCtx.fill();
+      c.fillStyle = '#c0392b'; c.beginPath(); c.arc(0, 0, r * 0.28, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffd13b'; c.beginPath(); c.arc(0, 0, r * 0.12, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'temple') {
+      BTD5Art.shadow(c, 5, 7, r * 1.08, r * 1.08, 0.35);
+      [['#616a64', 1.0], ['#7d877c', 0.76], ['#9ba396', 0.52], ['#b6bba8', 0.3]].forEach(([col, sc]) => {
+        c.fillStyle = col; c.strokeStyle = '#2f362e'; c.lineWidth = 2;
+        c.beginPath(); c.roundRect(-r * sc, -r * sc, r * 2 * sc, r * 2 * sc, 4); c.fill(); c.stroke();
+      });
+      // Escalones dorados y musgo
+      c.fillStyle = '#c2a15e'; c.fillRect(-r * 0.18, r * 0.25, r * 0.36, r * 0.75);
+      c.fillStyle = '#2ecc71'; c.beginPath(); c.arc(-r * 0.68, -r * 0.68, r * 0.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#f1c40f'; c.beginPath(); c.arc(0, 0, r * 0.16, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'lighthouse') {
+      BTD5Art.shadow(c, 5, 6, r, r * 0.9, 0.32);
+      c.fillStyle = '#ecf0f1'; c.strokeStyle = '#2c3e50'; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(0, 0, r * 0.9, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#e74c3c'; c.beginPath(); c.arc(0, 0, r * 0.66, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#fff59d'; c.beginPath(); c.arc(0, 0, r * 0.38, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(255,245,157,0.22)';
+      c.beginPath(); c.moveTo(0,0); c.arc(0,0,r*2.4,-0.3,0.3); c.closePath(); c.fill();
+    } else if (d.type === 'tiki_hut') {
+      BTD5Art.shadow(c, 4, 6, r * 0.95, r * 0.95, 0.3);
+      c.fillStyle = '#c4903e'; c.strokeStyle = '#6e4715'; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, r * 0.92, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#9c6e24'; c.lineWidth = 1.6;
+      for (let i = 0; i < 12; i++) {
+        const a = (Math.PI * 2 / 12) * i;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9); c.stroke();
+      }
+      c.fillStyle = '#7e5109'; c.beginPath(); c.arc(0, 0, r * 0.22, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'machinery') {
+      BTD5Art.shadow(c, 3, 5, r * 0.98, r * 0.88, 0.35);
+      c.fillStyle = '#4d5656'; c.strokeStyle = '#1c2833'; c.lineWidth = 2.4;
+      c.beginPath(); c.roundRect(-r * 0.95, -r * 0.72, r * 1.9, r * 1.44, 5); c.fill(); c.stroke();
+      c.fillStyle = '#7f8c8d';
+      c.beginPath(); c.arc(-r * 0.35, 0, r * 0.42, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#e67e22'; c.fillRect(r * 0.2, -r * 0.48, r * 0.56, r * 0.96);
+      c.fillStyle = '#ffd13b'; c.fillRect(r * 0.2, -r * 0.12, r * 0.56, r * 0.24);
+    } else if (d.type === 'fountain') {
+      BTD5Art.shadow(c, 3, 5, r * 1.02, r * 1.02, 0.3);
+      c.fillStyle = '#bdc3c7'; c.strokeStyle = '#5d6d7e'; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#3498db'; c.beginPath(); c.arc(0, 0, r * 0.76, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, r * 0.5, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = '#ecf0f1'; c.beginPath(); c.arc(0, 0, r * 0.28, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'sailboat' || d.type === 'rowboat') {
+      const sail = d.type === 'sailboat';
+      BTD5Art.shadow(c, 3, 5, r * 0.95, r * 0.45, 0.26);
+      c.fillStyle = sail ? '#f5eef8' : '#a05a2c'; c.strokeStyle = '#4a2511'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(r, 0); c.quadraticCurveTo(r * 0.3, -r * 0.48, -r * 0.9, -r * 0.3);
+      c.lineTo(-r * 0.9, r * 0.3); c.quadraticCurveTo(r * 0.3, r * 0.48, r, 0); c.closePath(); c.fill(); c.stroke();
+      if (sail) {
+        c.fillStyle = '#ff6b6b'; c.fillRect(-r * 0.15, -r * 0.08, r * 0.3, r * 0.16);
+        c.fillStyle = '#fff'; c.strokeStyle = '#d0d3d4'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(r * 0.1, 0); c.quadraticCurveTo(-r * 0.2, -r * 0.85, -r * 0.55, -r * 0.15); c.closePath(); c.fill(); c.stroke();
+      } else {
+        c.fillStyle = '#6e3d1a'; c.fillRect(-r * 0.45, -r * 0.28, r * 0.16, r * 0.56); c.fillRect(r * 0.15, -r * 0.3, r * 0.16, r * 0.6);
+      }
+    } else if (d.type === 'dock' || d.type === 'bridge_wood' || d.type === 'bridge_stone') {
+      const isStone = d.type === 'bridge_stone';
+      BTD5Art.shadow(c, 2, 5, r * 1.15, r * 0.58, 0.3);
+      c.fillStyle = isStone ? '#aeb6bf' : '#a66f38';
+      c.strokeStyle = isStone ? '#4d5656' : '#4a2c11'; c.lineWidth = 2.2;
+      c.beginPath(); c.roundRect(-r * 1.15, -r * 0.55, r * 2.3, r * 1.1, 4); c.fill(); c.stroke();
+      for (let bx = -r; bx <= r * 0.9; bx += 9) {
+        c.fillStyle = isStone ? 'rgba(40,45,50,0.22)' : 'rgba(60,30,10,0.34)';
+        c.fillRect(bx, -r * 0.52, 2, r * 1.04);
+      }
+      if (d.type !== 'dock') {
+        c.fillStyle = isStone ? '#d5dbdb' : '#6e451e';
+        c.fillRect(-r * 1.15, -r * 0.62, r * 2.3, 6);
+        c.fillRect(-r * 1.15, r * 0.56, r * 2.3, 6);
+      }
+    } else if (d.type === 'lamp') {
+      c.fillStyle = 'rgba(255,220,115,0.22)'; c.beginPath(); c.arc(0, 0, r * 1.7, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#2c3e50'; c.beginPath(); c.arc(0, 0, r * 0.55, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffeaa7'; c.beginPath(); c.arc(0, 0, r * 0.32, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'fence') {
+      c.fillStyle = '#7e5109'; c.strokeStyle = '#3e2712'; c.lineWidth = 1.6;
+      c.fillRect(-r, -3, r * 2, 6); c.strokeRect(-r, -3, r * 2, 6);
+      [-r * 0.8, 0, r * 0.8].forEach(fx => { c.beginPath(); c.arc(fx, 0, 5, 0, Math.PI * 2); c.fill(); c.stroke(); });
+    } else if (d.type === 'barrel') {
+      BTD5Art.shadow(c, 2, 3, r, r, 0.28);
+      c.fillStyle = '#9c5c26'; c.strokeStyle = '#3d220a'; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#566573'; c.lineWidth = 2.4;
+      c.beginPath(); c.arc(0, 0, r * 0.72, 0, Math.PI * 2); c.stroke();
+    } else if (d.type === 'umbrella') {
+      BTD5Art.shadow(c, 4, 6, r, r, 0.28);
+      const cols = ['#e74c3c', '#fff5f5'];
+      for (let i = 0; i < 8; i++) {
+        c.fillStyle = cols[i % 2];
+        c.beginPath(); c.moveTo(0,0); c.arc(0,0,r,(Math.PI/4)*i,(Math.PI/4)*(i+1)); c.closePath(); c.fill();
+      }
+      c.fillStyle = '#ffd13b'; c.beginPath(); c.arc(0, 0, 4, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'lilypad') {
+      c.fillStyle = '#2ecc71'; c.strokeStyle = '#145a32'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(0,0); c.arc(0,0,r,0.35,Math.PI*2-0.35); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#ff9ff3'; c.beginPath(); c.arc(0, -2, r * 0.34, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'lava') {
+      c.fillStyle = '#4d2c28'; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#e74c3c'; c.beginPath(); c.arc(0, 0, r * 0.76, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffd54f'; c.beginPath(); c.arc(-2, -2, r * 0.42, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'crate') {
+      BTD5Art.shadow(c, 3, 4, r * 0.8, r * 0.8, 0.28);
+      c.fillStyle = '#b9770e'; c.strokeStyle = '#5d3304'; c.lineWidth = 2.6;
+      c.fillRect(-r*0.75, -r*0.75, r*1.5, r*1.5); c.strokeRect(-r*0.75, -r*0.75, r*1.5, r*1.5);
+      c.beginPath(); c.moveTo(-r*0.75, -r*0.75); c.lineTo(r*0.75, r*0.75); c.moveTo(r*0.75,-r*0.75); c.lineTo(-r*0.75,r*0.75); c.stroke();
+    } else if (d.type === 'totem' || d.type === 'statue') {
+      BTD5Art.shadow(c, 3, 5, r * 0.82, r * 0.82, 0.3);
+      c.fillStyle = '#85929e'; c.strokeStyle = '#2c3e50'; c.lineWidth = 2.2;
+      c.beginPath(); c.roundRect(-r*0.65, -r*0.75, r*1.3, r*1.5, 6); c.fill(); c.stroke();
+      c.fillStyle = '#2c3e50'; c.fillRect(-r*0.35, -r*0.28, r*0.22, r*0.25); c.fillRect(r*0.13, -r*0.28, r*0.22, r*0.25);
+    } else if (d.type === 'tent') {
+      BTD5Art.shadow(c, 4, 5, r * 0.9, r * 0.72, 0.28);
+      c.fillStyle = '#e67e22'; c.strokeStyle = '#7e3b06'; c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(0, -r*0.85); c.lineTo(r*0.9, r*0.65); c.lineTo(-r*0.9, r*0.65); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#f5cba7'; c.beginPath(); c.moveTo(0, -r*0.85); c.lineTo(0, r*0.65); c.lineTo(-r*0.9, r*0.65); c.closePath(); c.fill();
+    } else if (d.type === 'log') {
+      BTD5Art.shadow(c, 2, 4, r, r * 0.45, 0.26);
+      c.fillStyle = '#6e4720'; c.strokeStyle = '#3e2712'; c.lineWidth = 2;
+      c.beginPath(); c.roundRect(-r, -r*0.36, r*2, r*0.72, 6); c.fill(); c.stroke();
+      c.fillStyle = '#d2a679'; c.beginPath(); c.ellipse(r*0.86, 0, r*0.18, r*0.32, 0, 0, Math.PI*2); c.fill();
+    } else if (d.type === 'sunflower') {
+      for (let i = 0; i < 10; i++) {
+        c.save(); c.rotate((Math.PI / 5) * i);
+        c.fillStyle = '#f1c40f'; c.beginPath(); c.ellipse(r * 0.56, 0, r * 0.4, r * 0.17, 0, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+      c.fillStyle = '#5d3316'; c.beginPath(); c.arc(0, 0, r * 0.36, 0, Math.PI * 2); c.fill();
+    } else if (d.type === 'signpost') {
+      c.fillStyle = '#6e4720'; c.fillRect(-3, -2, 6, 14);
+      c.fillStyle = '#d2a679'; c.strokeStyle = '#4e2f12'; c.lineWidth = 1.8;
+      c.beginPath(); c.roundRect(-r, -r * 0.65, r * 2, r * 0.72, 3); c.fill(); c.stroke();
+    } else if (d.type === 'windmill') {
+      BTD5Art.shadow(c, 4, 6, r, r, 0.32);
+      c.fillStyle = '#ecf0f1'; c.strokeStyle = '#5d6d7e'; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, r * 0.58, 0, Math.PI * 2); c.fill(); c.stroke();
+      for (let i = 0; i < 4; i++) {
+        c.save(); c.rotate((Math.PI / 2) * i + 0.35);
+        c.fillStyle = '#f5cba7'; c.strokeStyle = '#6e4720'; c.lineWidth = 1.6;
+        c.fillRect(-4, 0, 8, r * 1.12); c.strokeRect(-4, 0, 8, r * 1.12); c.restore();
+      }
     }
-    targetCtx.restore();
+    c.restore();
   });
 }
 
@@ -7337,6 +9155,42 @@ function shortestAngleDiff(a, b) {
 }
 
 /* Silueta característica de pera/gota BTD5 */
+function drawRegrowVisual(c, b, def, now) {
+  if (!b.regrow) return;
+  const r = b.r;
+  c.save();
+  c.translate(b.x, b.y);
+  // Anillo de pulso cuando está a punto de regenerar o acaba de regenerar
+  if (b.regrowFlash > 0) {
+    c.strokeStyle = `rgba(123, 237, 159, ${b.regrowFlash * 1.8})`;
+    c.lineWidth = 3.5;
+    c.beginPath();
+    c.arc(0, 0, r + 6 + (1 - b.regrowFlash) * 8, 0, Math.PI * 2);
+    c.stroke();
+  }
+  // Emblema sutil en forma de corazón (referencia BTD6) manteniendo el color del globo
+  const pulse = 1 + Math.sin(now * 6) * 0.08;
+  c.scale(pulse, pulse);
+  c.fillStyle = def.color;
+  c.strokeStyle = b.fortified ? '#cfd8dc' : 'rgba(255,255,255,0.75)';
+  c.lineWidth = b.fortified ? 2.4 : 1.5;
+  // Silueta de corazón compacta
+  c.beginPath();
+  c.moveTo(0, r * 0.72);
+  c.bezierCurveTo(-r * 1.05, r * 0.1, -r * 0.95, -r * 0.85, 0, -r * 0.35);
+  c.bezierCurveTo(r * 0.95, -r * 0.85, r * 1.05, r * 0.1, 0, r * 0.72);
+  c.fill();
+  c.stroke();
+  // Icono pequeño '+' verde claro cuando tiene capas perdidas y está regenerando
+  if (b.regrowOrigin && b.type !== b.regrowOrigin) {
+    c.fillStyle = '#7bed9f';
+    c.font = 'bold 10px sans-serif';
+    c.textAlign = 'center';
+    c.fillText('+', 0, -r - 2);
+  }
+  c.restore();
+}
+
 function drawBloonShapePath(c, rx, ry) {
   c.beginPath();
   c.moveTo(0, -ry);
@@ -8934,6 +10788,24 @@ function draw() {
     ctx.restore();
   }
 
+  // Indicador de dirección del Lanzadardos seleccionado
+  const dartlingAim = state.towers.find(x => x.id === state.selectedTowerId && x.type === 'dartling');
+  if (dartlingAim) {
+    const tx = dartlingAim.dartlingX ?? (dartlingAim.x + 120);
+    const ty = dartlingAim.dartlingY ?? dartlingAim.y;
+    const isLocked = dartlingAim.dartlingMode === 'locked';
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = isLocked ? 'rgba(255, 71, 87, 0.75)' : 'rgba(26, 188, 156, 0.8)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(dartlingAim.x, dartlingAim.y); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(tx, ty, 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, ty, 3, 0, Math.PI * 2);
+    ctx.fillStyle = isLocked ? '#ff4757' : '#1abc9c'; ctx.fill();
+    ctx.restore();
+  }
+
   // Partículas y textos flotantes
   for (const pt of state.particles) {
     ctx.save(); ctx.globalAlpha = Math.max(0, pt.life * 2); ctx.fillStyle = pt.color;
@@ -9133,9 +11005,15 @@ function buildInspectorEl(t) {
          </button>
        </div>
        <div class="mortar-coords-pill">📍 Objetivo: (${Math.round(t.mortarX)}, ${Math.round(t.mortarY)}) • 💥 Radio: ${Math.round(t.splash)}px • Clic derecho fija rápido</div>`
-    : `<div class="target-row">
-         ${['first','last','close','strong'].map(m => `<button class="target-btn ${t.targetMode === m ? 'active' : ''}" data-mode="${m}">${m === 'first' ? '1º' : m === 'last' ? 'Últ.' : m === 'close' ? 'Cerca' : 'Fuerte'}</button>`).join('')}
-       </div>`}`;
+    : t.type === 'dartling'
+      ? `<div class="mortar-control-row" style="margin-top:4px;">
+           <button class="mortar-aim-btn ${t.dartlingMode !== 'locked' ? 'follow-on' : ''}" id="btn-dartling-follow">🎯 Seguir clics</button>
+           <button class="mortar-aim-btn ${t.dartlingMode === 'locked' ? 'aiming' : ''}" id="btn-dartling-lock">🔒 Posición fija</button>
+         </div>
+         <div class="mortar-coords-pill">${t.dartlingMode === 'locked' ? 'Modo activo: Posición fija (no cambia de dirección)' : 'Modo activo: Seguir clics / toques (toca el mapa)'}</div>`
+      : `<div class="target-row">
+           ${['first','last','close','strong'].map(m => `<button class="target-btn ${t.targetMode === m ? 'active' : ''}" data-mode="${m}">${m === 'first' ? '1º' : m === 'last' ? 'Últ.' : m === 'close' ? 'Cerca' : 'Fuerte'}</button>`).join('')}
+         </div>`}`;
 
   if (t.isHero) {
     const hDef = HERO_DEFS[t.heroId];
@@ -9214,6 +11092,18 @@ function buildInspectorEl(t) {
     state.aimingMortarId = null;
     updateUI();
   });
+  const dartFollow = box.querySelector('#btn-dartling-follow');
+  if (dartFollow) dartFollow.addEventListener('click', () => {
+    t.dartlingMode = 'follow';
+    state.aimingDartlingId = null;
+    updateUI();
+  });
+  const dartLock = box.querySelector('#btn-dartling-lock');
+  if (dartLock) dartLock.addEventListener('click', () => {
+    t.dartlingMode = 'locked';
+    state.aimingDartlingId = null;
+    updateUI();
+  });
   return box;
 }
 
@@ -9251,18 +11141,7 @@ function renderAbilityBar() {
 }
 
 function renderSetupModal() {
-  const ms = document.getElementById('map-selector');
-  ms.innerHTML = '';
-  getAllMapsList().forEach(m => {
-    const card = document.createElement('div');
-    card.className = `map-preview-card ${state.mapId === m.id ? 'active' : ''} ${m.isCustom ? 'custom-map' : ''}`;
-    const medals = state.mapMedals[m.id] || {};
-    const mStr = `${medals.easy ? '🥉' : ''}${medals.normal ? '🥈' : ''}${medals.hard ? '🥇' : ''}${medals.impoppable ? '💀' : ''}${medals.boss ? '👑' : ''}`;
-    card.innerHTML = `<canvas width="180" height="124"></canvas><h4>${m.name}</h4><p>${m.desc}</p><div class="medal-strip">${mStr || '<span style="opacity:.35;font-size:9.5px;">Sin medallas</span>'}</div>`;
-    renderMapThumb(card.querySelector('canvas'), m);
-    card.addEventListener('click', () => { state.mapId = m.id; renderSetupModal(); });
-    ms.appendChild(card);
-  });
+  renderBtd6MapSelector(false);
 
   const hs = document.getElementById('hero-selector');
   hs.innerHTML = '';
@@ -10414,6 +12293,7 @@ function renderEditorDrawer() {
     dr.querySelector('#ed-sr').addEventListener('input', e => { editorState.stampRot = Number(e.target.value); dr.querySelector('#ed-sr-lbl').textContent = e.target.value + '°'; });
     dr.querySelector('#ed-so').addEventListener('input', e => { editorState.stampOpacity = Number(e.target.value); dr.querySelector('#ed-so-lbl').textContent = Math.round(editorState.stampOpacity * 100) + '%'; });
   } else if (cat === 'props') {
+    editorState.propCategory = editorState.propCategory || 'all';
     dr.innerHTML = `
       <div class="ed-sec">
         <div class="ed-sec-title">🌲 Props y Obstáculos</div>
@@ -10422,8 +12302,11 @@ function renderEditorDrawer() {
           <button class="editor-tool-btn ${editorState.propTool === 'move' ? 'active' : ''}" data-ed-prtool="move">✋ Mover</button>
           <button class="editor-tool-btn ${editorState.propTool === 'erase' ? 'active' : ''}" data-ed-prtool="erase">🗑 Borrar</button>
         </div>
+        <div class="ed-grid-2" style="margin-bottom:5px;">
+          ${[['all','Todos'],['nature','🌿 Naturaleza'],['buildings','🏠 Edificios'],['water','💧 Agua'],['objects','🧰 Objetos']].map(([k,n]) => `<button class="editor-tool-btn ${editorState.propCategory === k ? 'active' : ''}" data-ed-prcat="${k}">${n}</button>`).join('')}
+        </div>
         <div class="ed-grid-2">
-          ${Object.entries(PROP_TYPES).map(([k, v]) => `<button class="editor-tool-btn ${editorState.propType === k ? 'active' : ''}" data-ed-prtype="${k}">${v.icon} ${v.name}</button>`).join('')}
+          ${Object.entries(PROP_TYPES).filter(([k,v]) => editorState.propCategory === 'all' || v.cat === editorState.propCategory).map(([k, v]) => `<button class="editor-tool-btn ${editorState.propType === k ? 'active' : ''}" data-ed-prtype="${k}">${v.icon} ${v.name}</button>`).join('')}
         </div>
         <div class="ed-slider-row"><span>Tamaño: <b id="ed-prsz-lbl">${editorState.propSize}</b>px</span><input type="range" id="ed-prsz" min="12" max="44" value="${editorState.propSize}"></div>
         <div class="ed-slider-row"><span>Rotación: <b id="ed-prrot-lbl">${editorState.propRot}°</b></span><input type="range" id="ed-prrot" min="0" max="360" value="${editorState.propRot}"></div>
@@ -10431,6 +12314,10 @@ function renderEditorDrawer() {
           <input type="checkbox" id="ed-prop-block" ${editorState.propBlock ? 'checked' : ''}> 🚫 Bloquea colocación de torres
         </label>
       </div>`;
+    dr.querySelectorAll('[data-ed-prcat]').forEach(b => b.addEventListener('click', () => {
+      editorState.propCategory = b.dataset.edPrcat;
+      renderEditorDrawer();
+    }));
     dr.querySelectorAll('[data-ed-prtool]').forEach(b => b.addEventListener('click', () => { editorState.propTool = b.dataset.edPrtool; renderEditorDrawer(); }));
     dr.querySelectorAll('[data-ed-prtype]').forEach(b => b.addEventListener('click', () => {
       editorState.propType = b.dataset.edPrtype;
@@ -10973,12 +12860,47 @@ function canvasCoords(clientX, clientY) {
     y: (clientY - rect.top) * (620 / rect.height)
   };
 }
+function getCanvasCoords(e) {
+  return canvasCoords(e.clientX, e.clientY);
+}
+function setDartlingTarget(x, y) {
+  const sel = state.towers.find(t => t.id === state.selectedTowerId);
+  if (!sel || sel.type !== 'dartling') return false;
+  if (sel.dartlingMode === 'follow') {
+    sel.dartlingX = x;
+    sel.dartlingY = y;
+    sel.angle = Math.atan2(y - sel.y, x - sel.x);
+    return true;
+  }
+  return false;
+}
+let suppressDartlingClick = false;
 canvas.addEventListener('mousemove', e => {
   const p = canvasCoords(e.clientX, e.clientY);
   state.mouse.x = p.x; state.mouse.y = p.y; state.mouse.inside = true;
 });
+canvas.addEventListener('pointermove', e => {
+  const p = getCanvasCoords(e);
+  state.mouse.x = p.x; state.mouse.y = p.y; state.mouse.inside = true;
+});
 canvas.addEventListener('mouseleave', () => { state.mouse.inside = false; });
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== undefined && e.button !== 0) return;
+  const pos = getCanvasCoords(e);
+  state.mouse.x = pos.x; state.mouse.y = pos.y; state.mouse.inside = true;
+  if (state.placingTowerType || state.placingHero || state.aimingMortarId) return;
+  const sel = state.towers.find(t => t.id === state.selectedTowerId);
+  if (sel && sel.type === 'dartling' && sel.dartlingMode === 'follow') {
+    const clickedTower = state.towers.find(t => Math.hypot(t.x - pos.x, t.y - pos.y) <= 24);
+    if (!clickedTower) {
+      setDartlingTarget(pos.x, pos.y);
+      suppressDartlingClick = true;
+      updateUI();
+    }
+  }
+});
 canvas.addEventListener('click', e => {
+  if (suppressDartlingClick) { suppressDartlingClick = false; return; }
   const p = canvasCoords(e.clientX, e.clientY);
   if (state.aimingMortarId) {
     const mt = state.towers.find(t => t.id === state.aimingMortarId);
@@ -10996,7 +12918,6 @@ canvas.addEventListener('click', e => {
   state.selectedTowerId = hit ? hit.id : null;
   updateUI();
 });
-
 canvas.addEventListener('contextmenu', e => {
   const sel = state.towers.find(t => t.id === state.selectedTowerId);
   if (sel && sel.type === 'mortar') {
@@ -11260,6 +13181,236 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+
+/* Sonido de los edificios del menú isla */
+document.querySelectorAll('#home-modal .btd5-bldg, #home-modal .menu-cta-play').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (typeof AudioSys !== 'undefined' && AudioSys.play) AudioSys.play('pop');
+  });
+});
+
+/* =========================================================
+   REDISEÑO DE SELECCIÓN DE MAPAS (ESTILO BLOONS TD 6)
+   ========================================================= */
+const MAP_UI = {
+  page: 0,
+  perPage: 6,
+  search: '',
+  onlyCustom: false
+};
+
+function getFilteredMapsForSelector() {
+  let list = typeof getAllMapsList === 'function' ? getAllMapsList() : Object.values(MAPS);
+  if (MAP_UI.onlyCustom) list = list.filter(m => m.isCustom);
+  const q = MAP_UI.search.trim().toLowerCase();
+  if (q) list = list.filter(m => (m.name || '').toLowerCase().includes(q));
+  return list;
+}
+
+function renderBtd6MapSelector(animate = false) {
+  const grid = document.getElementById('map-selector');
+  if (!grid) return;
+
+  const list = getFilteredMapsForSelector();
+  const totalPages = Math.max(1, Math.ceil(list.length / MAP_UI.perPage));
+  if (MAP_UI.page >= totalPages) MAP_UI.page = totalPages - 1;
+  if (MAP_UI.page < 0) MAP_UI.page = 0;
+
+  const countEl = document.getElementById('btd6-map-count');
+  if (countEl) countEl.textContent = `${list.length} ${list.length === 1 ? 'mapa' : 'mapas'}`;
+
+  const prevBtn = document.getElementById('map-page-prev');
+  const nextBtn = document.getElementById('map-page-next');
+  if (prevBtn) prevBtn.disabled = MAP_UI.page <= 0;
+  if (nextBtn) nextBtn.disabled = MAP_UI.page >= totalPages - 1;
+
+  const indEl = document.getElementById('map-page-indicator');
+  if (indEl) indEl.textContent = `Página ${MAP_UI.page + 1} / ${totalPages}`;
+
+  const dotsEl = document.getElementById('map-page-dots');
+  if (dotsEl) {
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < totalPages; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'btd6-page-dot' + (i === MAP_UI.page ? ' active' : '');
+      dot.addEventListener('click', () => { MAP_UI.page = i; renderBtd6MapSelector(true); });
+      dotsEl.appendChild(dot);
+    }
+  }
+
+  const doRender = () => {
+    grid.innerHTML = '';
+    const slice = list.slice(MAP_UI.page * MAP_UI.perPage, (MAP_UI.page + 1) * MAP_UI.perPage);
+    if (!slice.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px; color:#ffeaa7; font-weight:800;">No se encontraron mapas con ese nombre.</div>`;
+      return;
+    }
+
+    slice.forEach(m => {
+      const medals = (state.mapMedals && state.mapMedals[m.id]) || {};
+      const diffs = [
+        { k: 'easy', ico: '🥉', title: 'Fácil' },
+        { k: 'normal', ico: '🥈', title: 'Normal' },
+        { k: 'hard', ico: '🥇', title: 'Difícil' },
+        { k: 'impoppable', ico: '💀', title: 'Impoppable' }
+      ];
+      const earned = diffs.filter(d => !!medals[d.k]).length;
+      const pct = Math.round((earned / diffs.length) * 100);
+      const isLocked = !!m.locked;
+
+      const card = document.createElement('div');
+      card.className = 'btd6-map-card' +
+        (state.mapId === m.id ? ' active' : '') +
+        (m.isCustom ? ' custom-map' : '') +
+        (isLocked ? ' locked' : '');
+
+      const title = document.createElement('div');
+      title.className = 'btd6-card-title';
+      title.textContent = m.name;
+
+      const prev = document.createElement('div');
+      prev.className = 'btd6-card-preview';
+      const cv = document.createElement('canvas');
+      cv.width = 300;
+      cv.height = 207;
+      renderMapThumb(cv, m);
+      prev.appendChild(cv);
+
+      if (isLocked) {
+        const lockOv = document.createElement('div');
+        lockOv.className = 'btd6-lock-overlay';
+        lockOv.innerHTML = `<span class="lock-ico">🔒</span><span>${m.unlockReq || 'Bloqueado'}</span>`;
+        prev.appendChild(lockOv);
+      }
+
+      const medalRow = document.createElement('div');
+      medalRow.className = 'btd6-medals-row';
+      diffs.forEach(d => {
+        const sp = document.createElement('span');
+        sp.className = 'btd6-medal-badge' + (medals[d.k] ? '' : ' empty');
+        sp.title = `${d.title}: ${medals[d.k] ? 'Completado' : 'Pendiente'}`;
+        sp.textContent = d.ico;
+        medalRow.appendChild(sp);
+      });
+      if (medals.boss) {
+        const bSp = document.createElement('span');
+        bSp.className = 'btd6-medal-badge';
+        bSp.title = 'Jefe Final derrotado en este mapa';
+        bSp.textContent = '👑';
+        medalRow.appendChild(bSp);
+      }
+
+      const progWrap = document.createElement('div');
+      progWrap.className = 'btd6-progress-wrap';
+      progWrap.innerHTML = `
+        <div class="btd6-progress-track"><div class="btd6-progress-fill" style="width:${pct}%"></div></div>
+        <span class="btd6-progress-txt">${pct}%</span>
+      `;
+
+      card.append(title, prev, medalRow, progWrap);
+
+      if (!isLocked) {
+        card.addEventListener('click', () => {
+          state.mapId = m.id;
+          grid.querySelectorAll('.btd6-map-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          if (typeof AudioSys !== 'undefined') AudioSys.play('pop');
+          const drawer = document.getElementById('btd6-config-drawer');
+          if (drawer) drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      grid.appendChild(card);
+    });
+  };
+
+  if (animate) {
+    grid.classList.add('page-anim');
+    setTimeout(() => { doRender(); grid.classList.remove('page-anim'); }, 160);
+  } else {
+    doRender();
+  }
+}
+
+(function bindBtd6MapControls() {
+  const prevBtn = document.getElementById('map-page-prev');
+  const nextBtn = document.getElementById('map-page-next');
+  const searchIn = document.getElementById('map-search-input');
+  const customBtn = document.getElementById('btn-toggle-custom-maps');
+  const heroBtn = document.getElementById('btn-toggle-config-hero');
+  const edBtn = document.getElementById('btn-setup-open-editor');
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { MAP_UI.page--; renderBtd6MapSelector(true); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { MAP_UI.page++; renderBtd6MapSelector(true); });
+  if (searchIn) searchIn.addEventListener('input', e => {
+    MAP_UI.search = e.target.value;
+    MAP_UI.page = 0;
+    renderBtd6MapSelector(false);
+  });
+  if (customBtn) customBtn.addEventListener('click', () => {
+    MAP_UI.onlyCustom = !MAP_UI.onlyCustom;
+    customBtn.classList.toggle('active', MAP_UI.onlyCustom);
+    MAP_UI.page = 0;
+    renderBtd6MapSelector(true);
+  });
+  if (heroBtn) heroBtn.addEventListener('click', () => {
+    const h = document.getElementById('hero-selector');
+    if (h) h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  if (edBtn) edBtn.addEventListener('click', () => {
+    const openEd = document.getElementById('btn-open-editor');
+    document.getElementById('setup-modal')?.classList.add('hidden');
+    if (openEd) openEd.click();
+  });
+})();
+
+
+/* ================= BATTLES ASSAULT LAN: CLIENTE ================= */
+(() => {
+ const $ = id => document.getElementById(id);
+ const lan = { ws:null, playerId:null, room:null, selected:[], isHost:false, active:false, actionSeq:0, towerMap:new Map(), lastLives:150, incoming:[] };
+ const send = (type, data={}) => { if(lan.ws && lan.ws.readyState===WebSocket.OPEN) lan.ws.send(JSON.stringify({type,...data,actionId:`${lan.playerId||'p'}-${Date.now()}-${++lan.actionSeq}`})); };
+ const status = msg => { const el=$('battles-status'); if(el) el.textContent=msg; };
+ const show = () => $('battles-modal').classList.remove('hidden');
+ const hide = () => $('battles-modal').classList.add('hidden');
+ const towerNames = {dart:'Mono Dardero',boomerang:'Bumerán',tack:'Tachuela',sniper:'Francotirador',sub:'Submarino',buccaneer:'Pirata', ace:'As', glue:'Pegamento',bomb:'Bomba',ice:'Hielo',mortar:'Mortero',wizard:'Mago',ninja:'Ninja',spike:'Pinchos',farm:'Granja',village:'Aldea',engineer:'Ingeniero',heli:'Helicóptero'};
+ function renderTowerChoices(){ const root=$('battles-tower-grid'); if(!root)return; root.innerHTML=''; Object.keys(TOWER_DEFS).forEach(key=>{const b=document.createElement('button');b.type='button';b.className='battles-tower'+(lan.selected.includes(key)?' selected':'');b.textContent=(TOWER_DEFS[key].icon||'🐒')+' '+(towerNames[key]||TOWER_DEFS[key].name||key);b.addEventListener('click',()=>{if(lan.selected.includes(key))lan.selected=lan.selected.filter(x=>x!==key);else if(lan.selected.length<4)lan.selected.push(key);renderTowerChoices();});root.appendChild(b);}); }
+ function renderRoom(room){lan.room=room; $('battles-lobby').style.display=room.phase==='lobby'?'block':'none'; $('battles-room-info').textContent=`Sala ${room.code} · ${room.players.length}/2 · ${room.phase==='playing'?'EN PARTIDA':'ESPERANDO RIVAL'}`; $('battles-players').innerHTML=room.players.map(p=>`${p.isHost?'👑':'⚔️'} ${p.name}: ${p.ready?'LISTO':'Preparando'} · ${p.towersSelected.length}/4 torres`).join('<br>'); const me=room.players.find(p=>p.id===lan.playerId); if(me && me.towersSelected.length && !lan.selected.length)lan.selected=me.towersSelected.slice(); renderTowerChoices(); if(room.phase==='playing') startLanGame(room); }
+ function connect(kind){ const url=$('battles-url').value.trim(); if(!/^wss?:\/\//i.test(url)){status('La dirección debe empezar por ws:// o wss://');return;} if(lan.ws)try{lan.ws.close()}catch{}; status('Conectando con el servidor…'); let ws; try{ws=new WebSocket(url)}catch(e){status('No se pudo abrir la conexión: '+e.message);return;} lan.ws=ws; ws.addEventListener('open',()=>{status('Conectado. Solicitando sala…');const name=$('battles-name').value.trim()||'Jugador';if(kind==='create'){lan.isHost=true;send('create_room',{name,mapId:state.mapId||'meadow'});}else{lan.isHost=false;send('join_room',{name,code:$('battles-code').value.trim().toUpperCase()});}}); ws.addEventListener('message',ev=>{let m;try{m=JSON.parse(ev.data)}catch{return;} if(m.type==='room_joined'){lan.playerId=m.playerId;status('Sala conectada. Elige cuatro torres y espera al rival.');renderRoom(m.room);} else if(m.type==='state_sync'){renderRoom(m.room);syncLanHud(m.room);} else if(m.type==='match_started'){status('¡Partida iniciada!');renderRoom(m.room);hide();} else if(m.type==='incoming_bloons'){const count=Math.min(20,Number(m.count)||1);for(let i=0;i<count;i++)spawnBloon(m.bloonType);status(`¡Ataque entrante de ${m.fromName}: ${count} globos!`);} else if(m.type==='next_wave'){renderRoom(m.room);if(state.inWave===false)startNextWave();} else if(m.type==='match_ended'){lan.active=false;status('Partida terminada: '+(m.room.endReason||'fin'));alert('BATTLES: '+(m.room.endReason||'Partida terminada'));} else if(m.type==='error'){status(m.message||'Error del servidor');}}); ws.addEventListener('close',()=>{status('Conexión cerrada. Comprueba el servidor y la Wi-Fi.');lan.active=false;}); ws.addEventListener('error',()=>status('Error de conexión. Revisa la IP, el puerto 8080 y el cortafuegos.')); }
+ function syncLanHud(room){if(!lan.active)return;const me=room.players.find(p=>p.id===lan.playerId),rival=room.players.find(p=>p.id!==lan.playerId);if(!me)return; state.money=me.money;state.lives=me.lives;updateUI();$('battles-hud-economy').textContent=`💰 $${me.money} · Eco ${me.eco} · ❤️ ${me.lives} · Ronda ${room.wave}`;$('battles-hud-rival').textContent=rival?`Rival: ${rival.name} · ❤️ ${rival.lives}`:'Esperando rival';} 
+ function startLanGame(room){if(lan.active)return;lan.active=true;lan.lastLives=state.lives;state.sandboxMode=false;state.freeplay=true;state.money=650;state.lives=150;state.wave=0;state.inWave=false;state.towers=[];state.bloons=[];state.projectiles=[];state.spawnQueue=[];state.placingTowerType=null;state.selectedTowerId=null;state.paused=false;state.gameStarted=true; if(room.mapId)state.mapId=room.mapId; buildPathGeometry(getActiveMap()); $('battles-hud-bar').style.display='flex';$('battles-send-panel').style.display='flex';$('battles-hud-room').textContent=`⚔️ BATTLES ${room.code}`; buildSendPanel(room.config&&room.config.sends); const home=$('home-modal');if(home)home.classList.add('hidden'); const setup=$('setup-modal');if(setup)setup.classList.add('hidden'); updateUI(); if(typeof render==='function')render(); }
+ function buildSendPanel(sends){const root=$('battles-send-panel');root.innerHTML='';const specs=sends||{};Object.keys(specs).forEach(k=>{const sp=specs[k],b=document.createElement('button');b.className='send-bloon-btn';b.textContent=`${sp.name} $${sp.cost} · R${sp.unlockWave}`;b.addEventListener('click',()=>send('send_bloon',{bloonType:k}));root.appendChild(b);});}
+ $('btn-open-battles')?.addEventListener('click',()=>{show();renderTowerChoices();});$('battles-close')?.addEventListener('click',hide);$('battles-create')?.addEventListener('click',()=>connect('create'));$('battles-join')?.addEventListener('click',()=>connect('join'));$('battles-ready')?.addEventListener('click',()=>{if(lan.selected.length!==4){status('Selecciona exactamente 4 torres distintas.');return;}send('select_towers',{towers:lan.selected});send('set_ready',{ready:true});status('Listo. Esperando al segundo jugador…');});$('battles-unready')?.addEventListener('click',()=>send('set_ready',{ready:false}));$('battles-speed')?.addEventListener('click',()=>{lan.fastVote=!lan.fastVote;send('vote_speed',{fast:!!lan.fastVote});$('battles-speed').textContent=lan.fastVote?'⚡ Voto 2x enviado':'⚡ Votar 2x';});
+ // Envoltorios: las compras y ventas del juego pasan también por el servidor LAN.
+ const originalPlace=placeTower; placeTower=function(x,y,type){if(lan.active && lan.room){const me=lan.room.players.find(p=>p.id===lan.playerId);if(me && !me.towersSelected.includes(type)){status('Esta torre no está en tu selección de cuatro.');return false;}const def=TOWER_DEFS[type];const cost=getEffectiveCost(def.baseCost,getTowerDiscountAt(x,y));if(me && me.money<cost){status('Dinero LAN insuficiente para esa torre.');return false;}const result=originalPlace(x,y,type);if(result!==false && result){send('spend_money',{kind:'place_tower',towerType:type,amount:cost});}return result;}return originalPlace(x,y,type);};
+ const originalSell=sellTower; sellTower=function(t){if(lan.active){const refund=Math.round((t.costPaid||0)*0.70);originalSell(t);send('sell_tower',{refund});return;}return originalSell(t);};
+ const originalUpgrade=upgradeTower; upgradeTower=function(t,pathNum){if(lan.active){const def=TOWER_DEFS[t.type],upg=def&&def['path'+pathNum]&&def['path'+pathNum][t['path'+pathNum]];if(!upg)return;const cost=getEffectiveCost(upg.cost,getTowerDiscountAt(t.x,t.y));const me=lan.room&&lan.room.players.find(p=>p.id===lan.playerId);if(me&&me.money<cost){status('Dinero LAN insuficiente para mejorar.');return;}const before=t['path'+pathNum];originalUpgrade(t,pathNum);if(t['path'+pathNum]>before)send('spend_money',{kind:'upgrade_tower',towerType:t.type,amount:cost});return;}return originalUpgrade(t,pathNum);};
+ const originalUpdate=update; update=function(dt){const before=state.lives;originalUpdate(dt);if(lan.active && state.lives<before){const lost=Math.max(0,Math.floor(before-state.lives));if(lost)send('lose_lives',{amount:lost});}};
+ const originalFinish=finishWave; finishWave=function(){originalFinish();if(lan.active)send('wave_finished');};
+ const originalWave=startNextWave; startNextWave=function(stackMode=false){if(lan.active && lan.room){const me=lan.room.players.find(p=>p.id===lan.playerId);if(me && me.waveFinished){status('Esperando a que el rival termine la ronda.');return;}}return originalWave(stackMode);};
+})();
+
 </script>
+
+<div class="modal-overlay hidden" id="battles-modal">
+ <div class="battles-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;color:#ffd13b">⚔️ BATTLES — ASSAULT LAN</h2><button class="battles-action" id="battles-close">✕</button></div>
+  <p style="margin:8px 0;color:#f5cba7">Partida 1 contra 1 en la misma red Wi-Fi. El servidor Node.js coordina la sala y la economía Assault.</p>
+  <div class="battles-row"><input id="battles-url" value="ws://127.0.0.1:8080" aria-label="Dirección WebSocket" placeholder="ws://IP-DEL-ORDENADOR:8080"><input id="battles-name" maxlength="18" value="Jugador" aria-label="Nombre"></div>
+  <div class="battles-row"><button class="battles-action" id="battles-create">Crear partida LAN</button><input id="battles-code" maxlength="4" placeholder="CÓDIGO" aria-label="Código de sala" style="max-width:110px;text-transform:uppercase"><button class="battles-action" id="battles-join">Unirse</button></div>
+  <div id="battles-lobby" style="display:none">
+   <div id="battles-room-info" style="color:#ffd13b;font-weight:900"></div>
+   <p style="margin:8px 0 4px">Selecciona exactamente 4 torres (sin héroes):</p>
+   <div class="battles-grid" id="battles-tower-grid"></div>
+   <div class="battles-row"><button class="battles-action" id="battles-ready">Estoy listo</button><button class="battles-action" id="battles-unready">Cancelar listo</button></div>
+   <div id="battles-players" style="font-size:12px;color:#f5cba7"></div>
+  </div>
+  <div id="battles-status" role="status" aria-live="polite">Introduce la dirección del servidor y crea o únete a una sala.</div>
+ </div>
+</div>
+<div id="battles-hud-bar"><span id="battles-hud-room">BATTLES</span><span id="battles-hud-economy"></span><span id="battles-hud-rival"></span><button class="battles-action" id="battles-speed">⚡ Votar 2x</button></div>
+<div id="battles-send-panel"></div>
+
 </body>
 </html>
